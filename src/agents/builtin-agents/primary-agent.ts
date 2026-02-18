@@ -6,9 +6,9 @@ import { AGENT_MODEL_REQUIREMENTS, isAnyFallbackModelAvailable } from "../../sha
 import { applyEnvironmentContext } from "./environment-context"
 import { applyOverrides } from "./agent-overrides"
 import { applyModelResolution, getFirstFallbackModel } from "./model-resolution"
-import { createSisyphusAgent } from "../sisyphus"
+import { createPrimaryAgent } from "../primary"
 
-export function maybeCreateSisyphusConfig(input: {
+export function maybeCreatePrimaryConfig(input: {
   disabledAgents: string[]
   agentOverrides: AgentOverrides
   uiSelectedModel?: string
@@ -38,34 +38,34 @@ export function maybeCreateSisyphusConfig(input: {
     useTaskSystem,
   } = input
 
-  const sisyphusOverride = agentOverrides["sisyphus"]
-  const sisyphusRequirement = AGENT_MODEL_REQUIREMENTS["sisyphus"]
-  const hasSisyphusExplicitConfig = sisyphusOverride !== undefined
-  const meetsSisyphusAnyModelRequirement =
-    !sisyphusRequirement?.requiresAnyModel ||
-    hasSisyphusExplicitConfig ||
+  const primaryOverride = agentOverrides["primary"]
+  const primaryRequirement = AGENT_MODEL_REQUIREMENTS["primary"]
+  const hasPrimaryExplicitConfig = primaryOverride !== undefined
+  const meetsPrimaryAnyModelRequirement =
+    !primaryRequirement?.requiresAnyModel ||
+    hasPrimaryExplicitConfig ||
     isFirstRunNoCache ||
-    isAnyFallbackModelAvailable(sisyphusRequirement.fallbackChain, availableModels)
+    isAnyFallbackModelAvailable(primaryRequirement.fallbackChain, availableModels)
 
-  if (disabledAgents.includes("sisyphus") || !meetsSisyphusAnyModelRequirement) return undefined
+  if (disabledAgents.includes("primary") || !meetsPrimaryAnyModelRequirement) return undefined
 
-  let sisyphusResolution = applyModelResolution({
-    uiSelectedModel: sisyphusOverride?.model ? undefined : uiSelectedModel,
-    userModel: sisyphusOverride?.model,
-    requirement: sisyphusRequirement,
+  let primaryResolution = applyModelResolution({
+    uiSelectedModel: primaryOverride?.model ? undefined : uiSelectedModel,
+    userModel: primaryOverride?.model,
+    requirement: primaryRequirement,
     availableModels,
     systemDefaultModel,
   })
 
-  if (isFirstRunNoCache && !sisyphusOverride?.model && !uiSelectedModel) {
-    sisyphusResolution = getFirstFallbackModel(sisyphusRequirement)
+  if (isFirstRunNoCache && !primaryOverride?.model && !uiSelectedModel) {
+    primaryResolution = getFirstFallbackModel(primaryRequirement)
   }
 
-  if (!sisyphusResolution) return undefined
-  const { model: sisyphusModel, variant: sisyphusResolvedVariant } = sisyphusResolution
+  if (!primaryResolution) return undefined
+  const { model: primaryModel, variant: primaryResolvedVariant } = primaryResolution
 
-  let sisyphusConfig = createSisyphusAgent(
-    sisyphusModel,
+  let primaryConfig = createPrimaryAgent(
+    primaryModel,
     availableAgents,
     undefined,
     availableSkills,
@@ -73,12 +73,12 @@ export function maybeCreateSisyphusConfig(input: {
     useTaskSystem
   )
 
-  if (sisyphusResolvedVariant) {
-    sisyphusConfig = { ...sisyphusConfig, variant: sisyphusResolvedVariant }
+  if (primaryResolvedVariant) {
+    primaryConfig = { ...primaryConfig, variant: primaryResolvedVariant }
   }
 
-  sisyphusConfig = applyOverrides(sisyphusConfig, sisyphusOverride, mergedCategories, directory)
-  sisyphusConfig = applyEnvironmentContext(sisyphusConfig, directory)
+  primaryConfig = applyOverrides(primaryConfig, primaryOverride, mergedCategories, directory)
+  primaryConfig = applyEnvironmentContext(primaryConfig, directory)
 
-  return sisyphusConfig
+  return primaryConfig
 }

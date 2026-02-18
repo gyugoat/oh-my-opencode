@@ -1,37 +1,32 @@
-export const AGENT_NAME_MAP: Record<string, string> = {
-  // Sisyphus variants → "sisyphus"
-  omo: "sisyphus",
-  OmO: "sisyphus",
-  Sisyphus: "sisyphus",
-  sisyphus: "sisyphus",
+import { getIdentity } from "../identity"
 
-  // Prometheus variants → "prometheus"
+const STATIC_AGENT_NAME_MAP: Record<string, string> = {
+  omo: "primary",
+  OmO: "primary",
+  Sisyphus: "primary",
+  sisyphus: "primary",
+
   "OmO-Plan": "prometheus",
   "omo-plan": "prometheus",
-  "Planner-Sisyphus": "prometheus",
-  "planner-sisyphus": "prometheus",
+  "Planner-Primary": "prometheus",
+  "planner-primary": "prometheus",
   "Prometheus (Planner)": "prometheus",
   prometheus: "prometheus",
 
-  // Atlas variants → "atlas"
-  "orchestrator-sisyphus": "atlas",
+  "orchestrator-primary": "atlas",
   Atlas: "atlas",
   atlas: "atlas",
 
-  // Metis variants → "metis"
   "plan-consultant": "metis",
   "Metis (Plan Consultant)": "metis",
   metis: "metis",
 
-  // Momus variants → "momus"
   "Momus (Plan Reviewer)": "momus",
   momus: "momus",
 
-  // Sisyphus-Junior → "sisyphus-junior"
-  "Sisyphus-Junior": "sisyphus-junior",
-  "sisyphus-junior": "sisyphus-junior",
+  "Primary-Junior": "primary-junior",
+  "primary-junior": "primary-junior",
 
-  // Already lowercase - passthrough
   build: "build",
   oracle: "oracle",
   librarian: "librarian",
@@ -39,8 +34,41 @@ export const AGENT_NAME_MAP: Record<string, string> = {
   "multimodal-looker": "multimodal-looker",
 }
 
+function buildAgentNameMap(): Record<string, string> {
+  const id = getIdentity()
+  const dynamic: Record<string, string> = {}
+
+  if (id.displayName !== "Primary") {
+    dynamic[id.displayName] = "primary"
+    dynamic[id.displayName.toLowerCase()] = "primary"
+    dynamic[id.juniorDisplayName] = "primary-junior"
+    dynamic[id.juniorDisplayName.toLowerCase()] = "primary-junior"
+  }
+
+  return { ...STATIC_AGENT_NAME_MAP, ...dynamic }
+}
+
+export const AGENT_NAME_MAP: Record<string, string> = new Proxy({} as Record<string, string>, {
+  get(_target, prop: string) {
+    return buildAgentNameMap()[prop]
+  },
+  ownKeys() {
+    return Object.keys(buildAgentNameMap())
+  },
+  getOwnPropertyDescriptor(_target, prop: string) {
+    const map = buildAgentNameMap()
+    if (prop in map) {
+      return { configurable: true, enumerable: true, value: map[prop] }
+    }
+    return undefined
+  },
+  has(_target, prop: string) {
+    return prop in buildAgentNameMap()
+  },
+})
+
 export const BUILTIN_AGENT_NAMES = new Set([
-  "sisyphus", // was "Sisyphus"
+  "primary", // was "Primary"
   "oracle",
   "librarian",
   "explore",

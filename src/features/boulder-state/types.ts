@@ -1,7 +1,7 @@
 /**
  * Boulder State Types
  *
- * Manages the active work plan state for Sisyphus orchestrator.
+ * Manages the active work plan state for Primary orchestrator.
  * Named after Sisyphus's boulder - the eternal task that must be rolled.
  */
 

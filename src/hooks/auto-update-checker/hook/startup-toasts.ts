@@ -1,6 +1,7 @@
 import type { PluginInput } from "@opencode-ai/plugin"
 import { log } from "../../../shared/logger"
 import { showSpinnerToast } from "./spinner-toast"
+import { getIdentity } from "../../../shared/identity"
 
 export async function showVersionToast(ctx: PluginInput, version: string | null, message: string): Promise<void> {
   const displayVersion = version ?? "unknown"
@@ -11,11 +12,11 @@ export async function showVersionToast(ctx: PluginInput, version: string | null,
 export async function showLocalDevToast(
   ctx: PluginInput,
   version: string | null,
-  isSisyphusEnabled: boolean
+  isPrimaryEnabled: boolean
 ): Promise<void> {
   const displayVersion = version ?? "dev"
-  const message = isSisyphusEnabled
-    ? "Sisyphus running in local development mode."
+  const message = isPrimaryEnabled
+    ? `${getIdentity().displayName} running in local development mode.`
     : "Running in local development mode. oMoMoMo..."
   await showSpinnerToast(ctx, `${displayVersion} (dev)`, message)
   log(`[auto-update-checker] Local dev toast shown: v${displayVersion}`)

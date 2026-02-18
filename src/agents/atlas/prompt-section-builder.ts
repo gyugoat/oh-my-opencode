@@ -42,7 +42,7 @@ export function buildCategorySection(userCategories?: Record<string, CategoryCon
 
   return `##### Option A: Use CATEGORY (for domain-specific work)
 
-Categories spawn \`Sisyphus-Junior-{category}\` with optimized settings:
+Categories spawn \`Primary-Junior-{category}\` with optimized settings:
 
 | Category | Temperature | Best For |
 |----------|-------------|----------|

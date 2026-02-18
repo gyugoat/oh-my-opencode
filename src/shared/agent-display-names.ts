@@ -1,54 +1,67 @@
-/**
- * Agent config keys to display names mapping.
- * Config keys are lowercase (e.g., "sisyphus", "atlas").
- * Display names include suffixes for UI/logs (e.g., "Sisyphus (Ultraworker)").
- */
-export const AGENT_DISPLAY_NAMES: Record<string, string> = {
-  sisyphus: "Sisyphus (Ultraworker)",
-  hephaestus: "Hephaestus (Deep Agent)",
-  prometheus: "Prometheus (Plan Builder)",
-  atlas: "Atlas (Plan Executor)",
-  "sisyphus-junior": "Sisyphus-Junior",
-  metis: "Metis (Plan Consultant)",
-  momus: "Momus (Plan Critic)",
-  oracle: "oracle",
-  librarian: "librarian",
-  explore: "explore",
-  "multimodal-looker": "multimodal-looker",
+import { getIdentity, getPrimaryDisplayName } from "./identity"
+
+function buildDisplayNames(): Record<string, string> {
+  const id = getIdentity()
+  return {
+    sisyphus: getPrimaryDisplayName(),
+    hephaestus: "Hephaestus (Deep Agent)",
+    prometheus: "Prometheus (Plan Builder)",
+    atlas: "Atlas (Plan Executor)",
+    "primary-junior": id.juniorDisplayName,
+    metis: "Metis (Plan Consultant)",
+    momus: "Momus (Plan Critic)",
+    oracle: "oracle",
+    librarian: "librarian",
+    explore: "explore",
+    "multimodal-looker": "multimodal-looker",
+  }
 }
 
-/**
- * Get display name for an agent config key.
- * Uses case-insensitive lookup for backward compatibility.
- * Returns original key if not found.
- */
+export const AGENT_DISPLAY_NAMES: Record<string, string> = new Proxy({} as Record<string, string>, {
+  get(_target, prop: string) {
+    return buildDisplayNames()[prop]
+  },
+  ownKeys() {
+    return Object.keys(buildDisplayNames())
+  },
+  getOwnPropertyDescriptor(_target, prop: string) {
+    const names = buildDisplayNames()
+    if (prop in names) {
+      return { configurable: true, enumerable: true, value: names[prop] }
+    }
+    return undefined
+  },
+  has(_target, prop: string) {
+    return prop in buildDisplayNames()
+  },
+})
+
 export function getAgentDisplayName(configKey: string): string {
-  // Try exact match first
-  const exactMatch = AGENT_DISPLAY_NAMES[configKey]
+  const names = buildDisplayNames()
+  const exactMatch = names[configKey]
   if (exactMatch !== undefined) return exactMatch
-  
-  // Fall back to case-insensitive search
+
   const lowerKey = configKey.toLowerCase()
-  for (const [k, v] of Object.entries(AGENT_DISPLAY_NAMES)) {
+  for (const [k, v] of Object.entries(names)) {
     if (k.toLowerCase() === lowerKey) return v
   }
-  
-  // Unknown agent: return original key
+
   return configKey
 }
 
-const REVERSE_DISPLAY_NAMES: Record<string, string> = Object.fromEntries(
-  Object.entries(AGENT_DISPLAY_NAMES).map(([key, displayName]) => [displayName.toLowerCase(), key]),
-)
+function buildReverseNames(): Record<string, string> {
+  const names = buildDisplayNames()
+  return Object.fromEntries(
+    Object.entries(names).map(([key, displayName]) => [displayName.toLowerCase(), key]),
+  )
+}
 
-/**
- * Resolve an agent name (display name or config key) to its lowercase config key.
- * "Atlas (Plan Executor)" → "atlas", "atlas" → "atlas", "unknown" → "unknown"
- */
 export function getAgentConfigKey(agentName: string): string {
+  const reverse = buildReverseNames()
   const lower = agentName.toLowerCase()
-  const reversed = REVERSE_DISPLAY_NAMES[lower]
+  const reversed = reverse[lower]
   if (reversed !== undefined) return reversed
-  if (AGENT_DISPLAY_NAMES[lower] !== undefined) return lower
+  const names = buildDisplayNames()
+  if (names[lower] !== undefined) return lower
   return lower
 }

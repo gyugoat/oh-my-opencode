@@ -25,9 +25,9 @@ describe("AGENT_MODEL_REQUIREMENTS", () => {
 
   test("sisyphus has claude-opus-4-6 as primary and requiresAnyModel", () => {
     // #given - sisyphus agent requirement
-    const sisyphus = AGENT_MODEL_REQUIREMENTS["sisyphus"]
+    const sisyphus = AGENT_MODEL_REQUIREMENTS["primary"]
 
-    // #when - accessing Sisyphus requirement
+    // #when - accessing Primary requirement
     // #then - fallbackChain has claude-opus-4-6 first, glm-4.7-free last
     expect(sisyphus).toBeDefined()
     expect(sisyphus.fallbackChain).toBeArray()
@@ -175,7 +175,7 @@ describe("AGENT_MODEL_REQUIREMENTS", () => {
   test("all 10 builtin agents have valid fallbackChain arrays", () => {
     // #given - list of 10 agent names
     const expectedAgents = [
-      "sisyphus",
+      "primary",
       "hephaestus",
       "oracle",
       "librarian",

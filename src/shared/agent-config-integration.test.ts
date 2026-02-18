@@ -19,14 +19,14 @@ describe("Agent Config Integration", () => {
       const result = migrateAgentNames(oldConfig)
 
       // then - keys are lowercase
-      expect(result.migrated).toHaveProperty("sisyphus")
+      expect(result.migrated).toHaveProperty("primary")
       expect(result.migrated).toHaveProperty("atlas")
       expect(result.migrated).toHaveProperty("prometheus")
       expect(result.migrated).toHaveProperty("metis")
       expect(result.migrated).toHaveProperty("momus")
 
       // then - old keys are removed
-      expect(result.migrated).not.toHaveProperty("Sisyphus")
+      expect(result.migrated).not.toHaveProperty("Primary")
       expect(result.migrated).not.toHaveProperty("Atlas")
       expect(result.migrated).not.toHaveProperty("Prometheus (Planner)")
       expect(result.migrated).not.toHaveProperty("Metis (Plan Consultant)")
@@ -44,7 +44,7 @@ describe("Agent Config Integration", () => {
     test("preserves already lowercase keys", () => {
       // given - config with lowercase keys
       const config = {
-        sisyphus: { model: "anthropic/claude-opus-4-6" },
+        primary: { model: "anthropic/claude-opus-4-6" },
         oracle: { model: "openai/gpt-5.2" },
         librarian: { model: "opencode/glm-4.7-free" },
       }
@@ -72,7 +72,7 @@ describe("Agent Config Integration", () => {
       const result = migrateAgentNames(mixedConfig)
 
       // then - all keys are lowercase
-      expect(result.migrated).toHaveProperty("sisyphus")
+      expect(result.migrated).toHaveProperty("primary")
       expect(result.migrated).toHaveProperty("oracle")
       expect(result.migrated).toHaveProperty("prometheus")
       expect(result.migrated).toHaveProperty("librarian")
@@ -86,13 +86,13 @@ describe("Agent Config Integration", () => {
   describe("Display name resolution", () => {
     test("returns correct display names for all builtin agents", () => {
       // given - lowercase config keys
-      const agents = ["sisyphus", "atlas", "prometheus", "metis", "momus", "oracle", "librarian", "explore", "multimodal-looker"]
+      const agents = ["primary", "atlas", "prometheus", "metis", "momus", "oracle", "librarian", "explore", "multimodal-looker"]
 
       // when - display names are requested
       const displayNames = agents.map((agent) => getAgentDisplayName(agent))
 
       // then - display names are correct
-      expect(displayNames).toContain("Sisyphus (Ultraworker)")
+      expect(displayNames).toContain("Primary (Ultraworker)")
       expect(displayNames).toContain("Atlas (Plan Executor)")
       expect(displayNames).toContain("Prometheus (Plan Builder)")
       expect(displayNames).toContain("Metis (Plan Consultant)")
@@ -105,15 +105,15 @@ describe("Agent Config Integration", () => {
 
     test("handles lowercase keys case-insensitively", () => {
       // given - various case formats of lowercase keys
-      const keys = ["Sisyphus", "Atlas", "SISYPHUS", "atlas", "prometheus", "PROMETHEUS"]
+      const keys = ["Primary", "Atlas", "PRIMARY", "atlas", "prometheus", "PROMETHEUS"]
 
       // when - display names are requested
       const displayNames = keys.map((key) => getAgentDisplayName(key))
 
       // then - correct display names are returned
-      expect(displayNames[0]).toBe("Sisyphus (Ultraworker)")
+      expect(displayNames[0]).toBe("Primary (Ultraworker)")
       expect(displayNames[1]).toBe("Atlas (Plan Executor)")
-      expect(displayNames[2]).toBe("Sisyphus (Ultraworker)")
+      expect(displayNames[2]).toBe("Primary (Ultraworker)")
       expect(displayNames[3]).toBe("Atlas (Plan Executor)")
       expect(displayNames[4]).toBe("Prometheus (Plan Builder)")
       expect(displayNames[5]).toBe("Prometheus (Plan Builder)")
@@ -145,7 +145,7 @@ describe("Agent Config Integration", () => {
 
     test("model requirements include all builtin agents", () => {
       // given - expected builtin agents
-      const expectedAgents = ["sisyphus", "atlas", "prometheus", "metis", "momus", "oracle", "librarian", "explore", "multimodal-looker"]
+      const expectedAgents = ["primary", "atlas", "prometheus", "metis", "momus", "oracle", "librarian", "explore", "multimodal-looker"]
 
       // when - checking AGENT_MODEL_REQUIREMENTS
       const agentKeys = Object.keys(AGENT_MODEL_REQUIREMENTS)
@@ -180,15 +180,15 @@ describe("Agent Config Integration", () => {
       const result = migrateAgentNames(oldConfig)
 
       // then - keys are lowercase
-      expect(result.migrated).toHaveProperty("sisyphus")
+      expect(result.migrated).toHaveProperty("primary")
       expect(result.migrated).toHaveProperty("prometheus")
 
       // when - display names are retrieved
-      const sisyphusDisplay = getAgentDisplayName("sisyphus")
+      const sisyphusDisplay = getAgentDisplayName("primary")
       const prometheusDisplay = getAgentDisplayName("prometheus")
 
       // then - display names are correct
-      expect(sisyphusDisplay).toBe("Sisyphus (Ultraworker)")
+      expect(sisyphusDisplay).toBe("Primary (Ultraworker)")
       expect(prometheusDisplay).toBe("Prometheus (Plan Builder)")
 
       // then - config values are preserved
@@ -199,7 +199,7 @@ describe("Agent Config Integration", () => {
     test("new config works without migration", () => {
       // given - new format config (already lowercase)
       const newConfig = {
-        sisyphus: { model: "anthropic/claude-opus-4-6" },
+        primary: { model: "anthropic/claude-opus-4-6" },
         atlas: { model: "anthropic/claude-opus-4-6" },
       }
 
@@ -213,11 +213,11 @@ describe("Agent Config Integration", () => {
       expect(result.changed).toBe(false)
 
       // when - display names are retrieved
-      const sisyphusDisplay = getAgentDisplayName("sisyphus")
+      const sisyphusDisplay = getAgentDisplayName("primary")
       const atlasDisplay = getAgentDisplayName("atlas")
 
       // then - display names are correct
-      expect(sisyphusDisplay).toBe("Sisyphus (Ultraworker)")
+      expect(sisyphusDisplay).toBe("Primary (Ultraworker)")
       expect(atlasDisplay).toBe("Atlas (Plan Executor)")
     })
   })

@@ -24,7 +24,7 @@ bunDescribe("sendSyncPrompt", () => {
 
     const input = {
       sessionID: "test-session",
-      agentToUse: "sisyphus-junior",
+      agentToUse: "primary-junior",
       args: {
         description: "test task",
         prompt: "test prompt",
@@ -143,7 +143,7 @@ bunDescribe("sendSyncPrompt", () => {
 
     const input = {
       sessionID: "test-session",
-      agentToUse: "sisyphus",
+      agentToUse: "primary",
       args: {
         description: "test task",
         prompt: "test prompt",

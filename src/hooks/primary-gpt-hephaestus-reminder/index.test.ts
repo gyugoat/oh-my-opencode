@@ -1,14 +1,14 @@
 import { describe, expect, test, spyOn } from "bun:test"
-import { createSisyphusGptHephaestusReminderHook } from "./index"
+import { createPrimaryGptHephaestusReminderHook } from "./index"
 import { _resetForTesting, updateSessionAgent } from "../../features/claude-code-session-state"
 
-describe("sisyphus-gpt-hephaestus-reminder hook", () => {
+describe("primary-gpt-hephaestus-reminder hook", () => {
   test("shows error toast when sisyphus uses gpt model", async () => {
     // given - sisyphus agent with gpt model
     const showToast = spyOn({
       fn: async () => ({}),
     }, "fn")
-    const hook = createSisyphusGptHephaestusReminderHook({
+    const hook = createPrimaryGptHephaestusReminderHook({
       client: {
         tui: { showToast },
       },
@@ -17,7 +17,7 @@ describe("sisyphus-gpt-hephaestus-reminder hook", () => {
     // when - chat.message runs
     await hook["chat.message"]?.({
       sessionID: "ses_1",
-      agent: "sisyphus",
+      agent: "primary",
       model: { providerID: "openai", modelID: "gpt-5.3-codex" },
     })
 
@@ -36,7 +36,7 @@ describe("sisyphus-gpt-hephaestus-reminder hook", () => {
     const showToast = spyOn({
       fn: async () => ({}),
     }, "fn")
-    const hook = createSisyphusGptHephaestusReminderHook({
+    const hook = createPrimaryGptHephaestusReminderHook({
       client: {
         tui: { showToast },
       },
@@ -45,7 +45,7 @@ describe("sisyphus-gpt-hephaestus-reminder hook", () => {
     // when - chat.message runs with claude model
     await hook["chat.message"]?.({
       sessionID: "ses_2",
-      agent: "sisyphus",
+      agent: "primary",
       model: { providerID: "anthropic", modelID: "claude-opus-4-6" },
     })
 
@@ -56,11 +56,11 @@ describe("sisyphus-gpt-hephaestus-reminder hook", () => {
   test("uses session agent fallback when input agent is missing", async () => {
     // given - session agent saved as sisyphus
     _resetForTesting()
-    updateSessionAgent("ses_3", "sisyphus")
+    updateSessionAgent("ses_3", "primary")
     const showToast = spyOn({
       fn: async () => ({}),
     }, "fn")
-    const hook = createSisyphusGptHephaestusReminderHook({
+    const hook = createPrimaryGptHephaestusReminderHook({
       client: {
         tui: { showToast },
       },

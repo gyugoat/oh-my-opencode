@@ -79,7 +79,7 @@ program
   .addHelpText("after", `
 Examples:
   $ bunx oh-my-opencode run "Fix the bug in index.ts"
-  $ bunx oh-my-opencode run --agent Sisyphus "Implement feature X"
+  $ bunx oh-my-opencode run --agent Primary "Implement feature X"
   $ bunx oh-my-opencode run --port 4321 "Fix the bug"
   $ bunx oh-my-opencode run --attach http://127.0.0.1:4321 "Fix the bug"
   $ bunx oh-my-opencode run --json "Fix the bug" | jq .sessionId
@@ -90,7 +90,7 @@ Agent resolution order:
   1) --agent flag
   2) OPENCODE_DEFAULT_AGENT
   3) oh-my-opencode.json "default_run_agent"
-  4) Sisyphus (fallback)
+  4) Primary (fallback)
 
 Available core agents:
   Sisyphus, Hephaestus, Prometheus, Atlas

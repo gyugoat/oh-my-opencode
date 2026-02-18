@@ -37,7 +37,7 @@ const { MESSAGE_STORAGE } = await import("../../features/hook-message-injector")
 
 describe("atlas hook", () => {
   let TEST_DIR: string
-  let SISYPHUS_DIR: string
+  let PRIMARY_DIR: string
 
   function createMockPluginInput(overrides?: { promptMock?: ReturnType<typeof mock> }) {
     const promptMock = overrides?.promptMock ?? mock(() => Promise.resolve())
@@ -74,12 +74,12 @@ describe("atlas hook", () => {
 
   beforeEach(() => {
     TEST_DIR = join(tmpdir(), `atlas-test-${randomUUID()}`)
-    SISYPHUS_DIR = join(TEST_DIR, ".sisyphus")
+    PRIMARY_DIR = join(TEST_DIR, ".opencode-work")
     if (!existsSync(TEST_DIR)) {
       mkdirSync(TEST_DIR, { recursive: true })
     }
-    if (!existsSync(SISYPHUS_DIR)) {
-      mkdirSync(SISYPHUS_DIR, { recursive: true })
+    if (!existsSync(PRIMARY_DIR)) {
+      mkdirSync(PRIMARY_DIR, { recursive: true })
     }
     clearBoulderState(TEST_DIR)
   })
@@ -143,7 +143,7 @@ describe("atlas hook", () => {
 
       const hook = createAtlasHook(createMockPluginInput())
       const output = {
-        title: "Sisyphus Task",
+        title: "Primary Task",
         output: "Task completed successfully",
         metadata: {},
       }
@@ -167,7 +167,7 @@ describe("atlas hook", () => {
       
       const hook = createAtlasHook(createMockPluginInput())
       const output = {
-        title: "Sisyphus Task",
+        title: "Primary Task",
         output: "Task completed successfully",
         metadata: {},
       }
@@ -204,7 +204,7 @@ describe("atlas hook", () => {
 
       const hook = createAtlasHook(createMockPluginInput())
       const output = {
-        title: "Sisyphus Task",
+        title: "Primary Task",
         output: "Task completed successfully",
         metadata: {},
       }
@@ -243,7 +243,7 @@ describe("atlas hook", () => {
 
       const hook = createAtlasHook(createMockPluginInput())
       const output = {
-        title: "Sisyphus Task",
+        title: "Primary Task",
         output: "Original output",
         metadata: {},
       }
@@ -280,7 +280,7 @@ describe("atlas hook", () => {
 
       const hook = createAtlasHook(createMockPluginInput())
       const output = {
-        title: "Sisyphus Task",
+        title: "Primary Task",
         output: "Task output",
         metadata: {},
       }
@@ -316,7 +316,7 @@ describe("atlas hook", () => {
 
       const hook = createAtlasHook(createMockPluginInput())
       const output = {
-        title: "Sisyphus Task",
+        title: "Primary Task",
         output: "Task output",
         metadata: {},
       }
@@ -353,7 +353,7 @@ describe("atlas hook", () => {
 
       const hook = createAtlasHook(createMockPluginInput())
       const output = {
-        title: "Sisyphus Task",
+        title: "Primary Task",
         output: "Task completed",
         metadata: {},
       }
@@ -390,7 +390,7 @@ describe("atlas hook", () => {
 
       const hook = createAtlasHook(createMockPluginInput())
       const output = {
-        title: "Sisyphus Task",
+        title: "Primary Task",
         output: "Task completed",
         metadata: {},
       }
@@ -420,7 +420,7 @@ describe("atlas hook", () => {
         cleanupMessageStorage(ORCHESTRATOR_SESSION)
       })
 
-      test("should append delegation reminder when orchestrator writes outside .sisyphus/", async () => {
+      test("should append delegation reminder when orchestrator writes outside .opencode-work/", async () => {
         // given
         const hook = createAtlasHook(createMockPluginInput())
         const output = {
@@ -441,7 +441,7 @@ describe("atlas hook", () => {
         expect(output.output).toContain("task")
       })
 
-      test("should append delegation reminder when orchestrator edits outside .sisyphus/", async () => {
+      test("should append delegation reminder when orchestrator edits outside .opencode-work/", async () => {
         // given
         const hook = createAtlasHook(createMockPluginInput())
         const output = {
@@ -460,14 +460,14 @@ describe("atlas hook", () => {
         expect(output.output).toContain("ORCHESTRATOR, not an IMPLEMENTER")
       })
 
-      test("should NOT append reminder when orchestrator writes inside .sisyphus/", async () => {
+      test("should NOT append reminder when orchestrator writes inside .opencode-work/", async () => {
         // given
         const hook = createAtlasHook(createMockPluginInput())
         const originalOutput = "File written successfully"
         const output = {
           title: "Write",
           output: originalOutput,
-          metadata: { filePath: "/project/.sisyphus/plans/work-plan.md" },
+          metadata: { filePath: "/project/.opencode-work/plans/work-plan.md" },
         }
 
         // when
@@ -481,10 +481,10 @@ describe("atlas hook", () => {
         expect(output.output).not.toContain("ORCHESTRATOR, not an IMPLEMENTER")
       })
 
-      test("should NOT append reminder when non-orchestrator writes outside .sisyphus/", async () => {
+      test("should NOT append reminder when non-orchestrator writes outside .opencode-work/", async () => {
         // given
         const nonOrchestratorSession = "non-orchestrator-session"
-        setupMessageStorage(nonOrchestratorSession, "sisyphus-junior")
+        setupMessageStorage(nonOrchestratorSession, "primary-junior")
         
         const hook = createAtlasHook(createMockPluginInput())
         const originalOutput = "File written successfully"
@@ -548,14 +548,14 @@ describe("atlas hook", () => {
       })
 
       describe("cross-platform path validation (Windows support)", () => {
-        test("should NOT append reminder when orchestrator writes inside .sisyphus\\ (Windows backslash)", async () => {
+        test("should NOT append reminder when orchestrator writes inside .opencode-work\\ (Windows backslash)", async () => {
           // given
           const hook = createAtlasHook(createMockPluginInput())
           const originalOutput = "File written successfully"
           const output = {
             title: "Write",
             output: originalOutput,
-            metadata: { filePath: ".sisyphus\\plans\\work-plan.md" },
+            metadata: { filePath: ".opencode-work\\plans\\work-plan.md" },
           }
 
           // when
@@ -576,7 +576,7 @@ describe("atlas hook", () => {
           const output = {
             title: "Write",
             output: originalOutput,
-            metadata: { filePath: ".sisyphus\\plans/work-plan.md" },
+            metadata: { filePath: ".opencode-work\\plans/work-plan.md" },
           }
 
           // when
@@ -590,14 +590,14 @@ describe("atlas hook", () => {
           expect(output.output).not.toContain("ORCHESTRATOR, not an IMPLEMENTER")
         })
 
-        test("should NOT append reminder for absolute Windows path inside .sisyphus\\", async () => {
+        test("should NOT append reminder for absolute Windows path inside .opencode-work\\", async () => {
           // given
           const hook = createAtlasHook(createMockPluginInput())
           const originalOutput = "File written successfully"
           const output = {
             title: "Write",
             output: originalOutput,
-            metadata: { filePath: "C:\\Users\\test\\project\\.sisyphus\\plans\\x.md" },
+            metadata: { filePath: "C:\\Users\\test\\project\\.opencode-work\\plans\\x.md" },
           }
 
           // when
@@ -611,7 +611,7 @@ describe("atlas hook", () => {
           expect(output.output).not.toContain("ORCHESTRATOR, not an IMPLEMENTER")
         })
 
-        test("should append reminder for Windows path outside .sisyphus\\", async () => {
+        test("should append reminder for Windows path outside .opencode-work\\", async () => {
           // given
           const hook = createAtlasHook(createMockPluginInput())
           const output = {
@@ -949,7 +949,7 @@ describe("atlas hook", () => {
 
        // given - last agent is NOT the boulder agent
        cleanupMessageStorage(MAIN_SESSION_ID)
-       setupMessageStorage(MAIN_SESSION_ID, "sisyphus")
+       setupMessageStorage(MAIN_SESSION_ID, "primary")
 
        const mockInput = createMockPluginInput()
        const hook = createAtlasHook(mockInput)
@@ -976,12 +976,12 @@ describe("atlas hook", () => {
          started_at: "2026-01-02T10:00:00Z",
          session_ids: [MAIN_SESSION_ID],
          plan_name: "test-plan",
-         agent: "sisyphus",
+         agent: "primary",
        }
        writeBoulderState(TEST_DIR, state)
 
        cleanupMessageStorage(MAIN_SESSION_ID)
-       setupMessageStorage(MAIN_SESSION_ID, "sisyphus")
+       setupMessageStorage(MAIN_SESSION_ID, "primary")
 
        const mockInput = createMockPluginInput()
        const hook = createAtlasHook(mockInput)
@@ -997,7 +997,7 @@ describe("atlas hook", () => {
        // then - should call prompt for sisyphus
        expect(mockInput._promptMock).toHaveBeenCalled()
        const callArgs = mockInput._promptMock.mock.calls[0][0]
-       expect(callArgs.body.agent).toBe("sisyphus")
+       expect(callArgs.body.agent).toBe("primary")
      })
 
     test("should debounce rapid continuation injections (prevent infinite loop)", async () => {

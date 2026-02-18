@@ -393,12 +393,12 @@ describe("BuiltinCategoryNameSchema", () => {
   })
 })
 
-describe("Sisyphus-Junior agent override", () => {
-  test("schema accepts agents['Sisyphus-Junior'] and retains the key after parsing", () => {
+describe("Primary-Junior agent override", () => {
+  test("schema accepts agents['Primary-Junior'] and retains the key after parsing", () => {
     // given
     const config = {
       agents: {
-        "sisyphus-junior": {
+        "primary-junior": {
           model: "openai/gpt-5.2",
           temperature: 0.2,
         },
@@ -411,18 +411,18 @@ describe("Sisyphus-Junior agent override", () => {
     // then
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.agents?.["sisyphus-junior"]).toBeDefined()
-      expect(result.data.agents?.["sisyphus-junior"]?.model).toBe("openai/gpt-5.2")
-      expect(result.data.agents?.["sisyphus-junior"]?.temperature).toBe(0.2)
+      expect(result.data.agents?.["primary-junior"]).toBeDefined()
+      expect(result.data.agents?.["primary-junior"]?.model).toBe("openai/gpt-5.2")
+      expect(result.data.agents?.["primary-junior"]?.temperature).toBe(0.2)
     }
   })
 
-  test("schema accepts sisyphus-junior with prompt_append", () => {
+  test("schema accepts primary-junior with prompt_append", () => {
     // given
     const config = {
       agents: {
-        "sisyphus-junior": {
-          prompt_append: "Additional instructions for sisyphus-junior",
+        "primary-junior": {
+          prompt_append: "Additional instructions for primary-junior",
         },
       },
     }
@@ -433,17 +433,17 @@ describe("Sisyphus-Junior agent override", () => {
     // then
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.agents?.["sisyphus-junior"]?.prompt_append).toBe(
-        "Additional instructions for sisyphus-junior"
+      expect(result.data.agents?.["primary-junior"]?.prompt_append).toBe(
+        "Additional instructions for primary-junior"
       )
     }
   })
 
-  test("schema accepts sisyphus-junior with tools override", () => {
+  test("schema accepts primary-junior with tools override", () => {
     // given
     const config = {
       agents: {
-        "sisyphus-junior": {
+        "primary-junior": {
           tools: {
             read: true,
             write: false,
@@ -458,7 +458,7 @@ describe("Sisyphus-Junior agent override", () => {
     // then
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.agents?.["sisyphus-junior"]?.tools).toEqual({
+      expect(result.data.agents?.["primary-junior"]?.tools).toEqual({
         read: true,
         write: false,
       })
@@ -469,7 +469,7 @@ describe("Sisyphus-Junior agent override", () => {
     // given
     const config = {
       agents: {
-        sisyphus: {
+        primary: {
           temperature: 0.1,
         },
         atlas: {

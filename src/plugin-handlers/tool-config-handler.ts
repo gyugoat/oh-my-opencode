@@ -53,7 +53,7 @@ export function applyToolConfig(params: {
       ...denyTodoTools,
     };
   }
-  const sisyphus = agentByKey(params.agentResult, "sisyphus");
+  const sisyphus = agentByKey(params.agentResult, "primary");
   if (sisyphus) {
     sisyphus.permission = {
       ...sisyphus.permission,
@@ -87,7 +87,7 @@ export function applyToolConfig(params: {
       ...denyTodoTools,
     };
   }
-  const junior = agentByKey(params.agentResult, "sisyphus-junior");
+  const junior = agentByKey(params.agentResult, "primary-junior");
   if (junior) {
     junior.permission = {
       ...junior.permission,

@@ -1,5 +1,5 @@
 /**
- * Sisyphus-Junior - Focused Task Executor
+ * Primary-Junior - Focused Task Executor
  *
  * Executes delegated tasks directly without spawning other agents.
  * Category-spawned executor with domain-specific configurations.
@@ -18,26 +18,26 @@ import {
   type PermissionValue,
 } from "../../shared/permission-compat"
 
-import { buildDefaultSisyphusJuniorPrompt } from "./default"
-import { buildGptSisyphusJuniorPrompt } from "./gpt"
+import { buildDefaultPrimaryJuniorPrompt } from "./default"
+import { buildGptPrimaryJuniorPrompt } from "./gpt"
 
 const MODE: AgentMode = "subagent"
 
-// Core tools that Sisyphus-Junior must NEVER have access to
+// Core tools that Primary-Junior must NEVER have access to
 // Note: call_omo_agent is ALLOWED so subagents can spawn explore/librarian
 const BLOCKED_TOOLS = ["task"]
 
-export const SISYPHUS_JUNIOR_DEFAULTS = {
+export const PRIMARY_JUNIOR_DEFAULTS = {
   model: "anthropic/claude-sonnet-4-5",
   temperature: 0.1,
 } as const
 
-export type SisyphusJuniorPromptSource = "default" | "gpt"
+export type PrimaryJuniorPromptSource = "default" | "gpt"
 
 /**
- * Determines which Sisyphus-Junior prompt to use based on model.
+ * Determines which Primary-Junior prompt to use based on model.
  */
-export function getSisyphusJuniorPromptSource(model?: string): SisyphusJuniorPromptSource {
+export function getPrimaryJuniorPromptSource(model?: string): PrimaryJuniorPromptSource {
   if (model && isGptModel(model)) {
     return "gpt"
   }
@@ -45,25 +45,25 @@ export function getSisyphusJuniorPromptSource(model?: string): SisyphusJuniorPro
 }
 
 /**
- * Builds the appropriate Sisyphus-Junior prompt based on model.
+ * Builds the appropriate Primary-Junior prompt based on model.
  */
-export function buildSisyphusJuniorPrompt(
+export function buildPrimaryJuniorPrompt(
   model: string | undefined,
   useTaskSystem: boolean,
   promptAppend?: string
 ): string {
-  const source = getSisyphusJuniorPromptSource(model)
+  const source = getPrimaryJuniorPromptSource(model)
 
   switch (source) {
     case "gpt":
-      return buildGptSisyphusJuniorPrompt(useTaskSystem, promptAppend)
+      return buildGptPrimaryJuniorPrompt(useTaskSystem, promptAppend)
     case "default":
     default:
-      return buildDefaultSisyphusJuniorPrompt(useTaskSystem, promptAppend)
+      return buildDefaultPrimaryJuniorPrompt(useTaskSystem, promptAppend)
   }
 }
 
-export function createSisyphusJuniorAgentWithOverrides(
+export function createPrimaryJuniorAgentWithOverrides(
   override: AgentOverrideConfig | undefined,
   systemDefaultModel?: string,
   useTaskSystem = false
@@ -73,11 +73,11 @@ export function createSisyphusJuniorAgentWithOverrides(
   }
 
   const overrideModel = (override as { model?: string } | undefined)?.model
-  const model = overrideModel ?? systemDefaultModel ?? SISYPHUS_JUNIOR_DEFAULTS.model
-  const temperature = override?.temperature ?? SISYPHUS_JUNIOR_DEFAULTS.temperature
+  const model = overrideModel ?? systemDefaultModel ?? PRIMARY_JUNIOR_DEFAULTS.model
+  const temperature = override?.temperature ?? PRIMARY_JUNIOR_DEFAULTS.temperature
 
   const promptAppend = override?.prompt_append
-  const prompt = buildSisyphusJuniorPrompt(model, useTaskSystem, promptAppend)
+  const prompt = buildPrimaryJuniorPrompt(model, useTaskSystem, promptAppend)
 
   const baseRestrictions = createAgentToolRestrictions(BLOCKED_TOOLS)
 
@@ -92,7 +92,7 @@ export function createSisyphusJuniorAgentWithOverrides(
 
   const base: AgentConfig = {
     description: override?.description ??
-      "Focused task executor. Same discipline, no delegation. (Sisyphus-Junior - OhMyOpenCode)",
+      "Focused task executor. Same discipline, no delegation. (Primary-Junior - OhMyOpenCode)",
     mode: MODE,
     model,
     temperature,
@@ -116,4 +116,4 @@ export function createSisyphusJuniorAgentWithOverrides(
   } as AgentConfig
 }
 
-createSisyphusJuniorAgentWithOverrides.mode = MODE
+createPrimaryJuniorAgentWithOverrides.mode = MODE

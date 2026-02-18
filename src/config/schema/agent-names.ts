@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 export const BuiltinAgentNameSchema = z.enum([
-  "sisyphus",
+  "primary",
   "hephaestus",
   "prometheus",
   "oracle",
@@ -24,9 +24,9 @@ export const BuiltinSkillNameSchema = z.enum([
 export const OverridableAgentNameSchema = z.enum([
   "build",
   "plan",
-  "sisyphus",
+  "primary",
   "hephaestus",
-  "sisyphus-junior",
+  "primary-junior",
   "OpenCode-Builder",
   "prometheus",
   "metis",

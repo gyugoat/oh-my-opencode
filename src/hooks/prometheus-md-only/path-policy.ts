@@ -1,15 +1,16 @@
 import { relative, resolve, isAbsolute } from "node:path"
 
 import { ALLOWED_EXTENSIONS } from "./constants"
+import { getIdentity } from "../../shared/identity"
 
 /**
  * Cross-platform path validator for Prometheus file writes.
  * Uses path.resolve/relative instead of string matching to handle:
- * - Windows backslashes (e.g., .sisyphus\\plans\\x.md)
- * - Mixed separators (e.g., .sisyphus\\plans/x.md)
+ * - Windows backslashes (e.g., .opencode-work\\plans\\x.md)
+ * - Mixed separators (e.g., .opencode-work\\plans/x.md)
  * - Case-insensitive directory/extension matching
  * - Workspace confinement (blocks paths outside root or via traversal)
- * - Nested project paths (e.g., parent/.sisyphus/... when ctx.directory is parent)
+ * - Nested project paths (e.g., parent/.opencode-work/... when ctx.directory is parent)
  */
 export function isAllowedFile(filePath: string, workspaceRoot: string): boolean {
   // 1. Resolve to absolute path
@@ -23,9 +24,9 @@ export function isAllowedFile(filePath: string, workspaceRoot: string): boolean 
     return false
   }
 
-  // 4. Check if .sisyphus/ or .sisyphus\ exists anywhere in the path (case-insensitive)
-  // This handles both direct paths (.sisyphus/x.md) and nested paths (project/.sisyphus/x.md)
-  if (!/\.sisyphus[/\\]/i.test(rel)) {
+  const workDir = getIdentity().workDir
+  const escaped = workDir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  if (!new RegExp(`${escaped}[/\\\\]`, "i").test(rel)) {
     return false
   }
 

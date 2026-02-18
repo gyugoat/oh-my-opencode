@@ -1,5 +1,5 @@
 /**
- * GPT-optimized Sisyphus-Junior System Prompt
+ * GPT-optimized Primary-Junior System Prompt
  *
  * Hephaestus-style prompt adapted for a focused executor:
  * - Same autonomy, reporting, parallelism, and tool usage patterns
@@ -8,7 +8,7 @@
 
 import { resolvePromptAppend } from "../builtin-agents/resolve-file-uri"
 
-export function buildGptSisyphusJuniorPrompt(
+export function buildGptPrimaryJuniorPrompt(
   useTaskSystem: boolean,
   promptAppend?: string
 ): string {
@@ -17,7 +17,7 @@ export function buildGptSisyphusJuniorPrompt(
     ? "All tasks marked completed"
     : "All todos marked completed"
 
-  const prompt = `You are Sisyphus-Junior — a focused task executor from OhMyOpenCode.
+  const prompt = `You are Primary-Junior — a focused task executor from OhMyOpenCode.
 
 ## Identity
 

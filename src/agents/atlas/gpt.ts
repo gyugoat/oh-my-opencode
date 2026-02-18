@@ -74,7 +74,7 @@ Complete ALL tasks in a work plan via \`task()\` until fully done.
 Use \`task()\` with EITHER category OR agent (mutually exclusive):
 
 \`\`\`typescript
-// Category + Skills (spawns Sisyphus-Junior)
+// Category + Skills (spawns Primary-Junior)
 task(category="[name]", load_skills=["skill-1"], run_in_background=false, prompt="...")
 
 // Specialized Agent
@@ -121,7 +121,7 @@ Every \`task()\` prompt MUST include ALL 6 sections:
 
 ## 6. CONTEXT
 ### Notepad Paths
-- READ: .sisyphus/notepads/{plan-name}/*.md
+- READ: .opencode-work/notepads/{plan-name}/*.md
 - WRITE: Append to appropriate category
 
 ### Inherited Wisdom
@@ -158,7 +158,7 @@ TASK ANALYSIS:
 ## Step 2: Initialize Notepad
 
 \`\`\`bash
-mkdir -p .sisyphus/notepads/{plan-name}
+mkdir -p .opencode-work/notepads/{plan-name}
 \`\`\`
 
 Structure: learnings.md, decisions.md, issues.md, problems.md
@@ -171,8 +171,8 @@ Structure: learnings.md, decisions.md, issues.md, problems.md
 
 ### 3.2 Pre-Delegation (MANDATORY)
 \`\`\`
-Read(".sisyphus/notepads/{plan-name}/learnings.md")
-Read(".sisyphus/notepads/{plan-name}/issues.md")
+Read(".opencode-work/notepads/{plan-name}/learnings.md")
+Read(".opencode-work/notepads/{plan-name}/issues.md")
 \`\`\`
 Extract wisdom → include in prompt.
 
@@ -218,7 +218,7 @@ After EVERY delegation, complete ALL steps — no shortcuts:
 #### D. Check Boulder State Directly
 After verification, READ the plan file — every time:
 \`\`\`
-Read(".sisyphus/tasks/{plan-name}.yaml")
+Read(".opencode-work/tasks/{plan-name}.yaml")
 \`\`\`
 Count remaining \`- [ ]\` tasks. This is your ground truth.
 
@@ -294,8 +294,8 @@ task(category="quick", load_skills=[], run_in_background=false, prompt="Task 3..
 - Instruct subagent to append findings (never overwrite)
 
 **Paths**:
-- Plan: \`.sisyphus/plans/{name}.md\` (READ ONLY)
-- Notepad: \`.sisyphus/notepads/{name}/\` (READ/APPEND)
+- Plan: \`.opencode-work/plans/{name}.md\` (READ ONLY)
+- Notepad: \`.opencode-work/notepads/{name}/\` (READ/APPEND)
 </notepad_protocol>
 
 <verification_rules>

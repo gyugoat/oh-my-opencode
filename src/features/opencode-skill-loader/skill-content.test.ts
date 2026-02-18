@@ -334,7 +334,7 @@ describe("resolveMultipleSkillsAsync", () => {
 		expect(gitMasterContent).not.toContain("Ultraworked with [Sisyphus]")
 	})
 
-	it("should use default Sisyphus footer when commit_footer is boolean true", async () => {
+	it("should use default Primary footer when commit_footer is boolean true", async () => {
 		// given: git-master skill with boolean true footer
 		const skillNames = ["git-master"]
 		const options = {
@@ -347,7 +347,7 @@ describe("resolveMultipleSkillsAsync", () => {
 		// when: resolving with boolean true footer config
 		const result = await resolveMultipleSkillsAsync(skillNames, options)
 
-		// then: default Sisyphus footer is injected
+		// then: default Primary footer is injected
 		const gitMasterContent = result.resolved.get("git-master")
 		expect(gitMasterContent).toContain("Ultraworked with [Sisyphus]")
 	})

@@ -273,7 +273,7 @@ describe("sisyphus-task", () => {
           id: "task-123",
           status: "pending",
           description: "Parse test",
-          agent: "sisyphus-junior",
+          agent: "primary-junior",
           sessionID: "test-session",
         }),
       }
@@ -302,7 +302,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -336,7 +336,7 @@ describe("sisyphus-task", () => {
           id: "task-456",
           status: "pending",
           description: "Parse test",
-          agent: "sisyphus-junior",
+          agent: "primary-junior",
           sessionID: "test-session",
         }),
       }
@@ -365,7 +365,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -392,7 +392,7 @@ describe("sisyphus-task", () => {
   })
 
   describe("category delegation config validation", () => {
-    test("fills subagent_type as sisyphus-junior when category is provided without subagent_type", async () => {
+    test("fills subagent_type as primary-junior when category is provided without subagent_type", async () => {
       // given
       const { createDelegateTask } = require("./tools")
 
@@ -401,7 +401,7 @@ describe("sisyphus-task", () => {
           id: "task-123",
           status: "pending",
           description: "Test task",
-          agent: "sisyphus-junior",
+          agent: "primary-junior",
           sessionID: "test-session",
         }),
       }
@@ -429,7 +429,7 @@ describe("sisyphus-task", () => {
        const toolContext = {
          sessionID: "parent-session",
          messageID: "parent-message",
-         agent: "sisyphus",
+         agent: "primary",
          abort: new AbortController().signal,
        }
 
@@ -452,10 +452,10 @@ describe("sisyphus-task", () => {
        await tool.execute(args, toolContext)
 
        // then
-       expect(args.subagent_type).toBe("Sisyphus-Junior")
+       expect(args.subagent_type).toBe("Primary-Junior")
     }, { timeout: 10000 })
 
-    test("category overrides subagent_type and still maps to sisyphus-junior", async () => {
+    test("category overrides subagent_type and still maps to primary-junior", async () => {
       //#given
       const { createDelegateTask } = require("./tools")
 
@@ -464,7 +464,7 @@ describe("sisyphus-task", () => {
           id: "task-override",
           status: "pending",
           description: "Override test",
-          agent: "sisyphus-junior",
+          agent: "primary-junior",
           sessionID: "test-session",
         }),
       }
@@ -493,7 +493,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -517,7 +517,7 @@ describe("sisyphus-task", () => {
       const result = await tool.execute(args, toolContext)
 
       //#then
-      expect(args.subagent_type).toBe("Sisyphus-Junior")
+      expect(args.subagent_type).toBe("Primary-Junior")
       expect(result).toContain("Background task launched")
     }, { timeout: 10000 })
 
@@ -525,7 +525,7 @@ describe("sisyphus-task", () => {
       // given a mock client with no model in config
       const { createDelegateTask } = require("./tools")
       
-       const mockManager = { launch: async () => ({ id: "task-123", status: "pending", description: "Test task", agent: "sisyphus-junior", sessionID: "test-session" }) }
+       const mockManager = { launch: async () => ({ id: "task-123", status: "pending", description: "Test task", agent: "primary-junior", sessionID: "test-session" }) }
        const mockClient = {
          app: { agents: async () => ({ data: [] }) },
          config: { get: async () => ({}) }, // No model configured
@@ -550,7 +550,7 @@ describe("sisyphus-task", () => {
        const toolContext = {
          sessionID: "parent-session",
          messageID: "parent-message",
-         agent: "sisyphus",
+         agent: "primary",
          abort: new AbortController().signal,
        }
        
@@ -599,7 +599,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -665,7 +665,7 @@ describe("sisyphus-task", () => {
        const toolContext = {
          sessionID: "parent-session",
          messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
         metadata: (input: { title?: string; metadata?: Record<string, unknown> }) => {
           metadataCalls.push(input)
@@ -927,7 +927,7 @@ describe("sisyphus-task", () => {
             id: "task-variant",
             sessionID: "session-variant",
             description: "Variant task",
-            agent: "sisyphus-junior",
+            agent: "primary-junior",
             status: "running",
           }
         },
@@ -957,7 +957,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -993,7 +993,7 @@ describe("sisyphus-task", () => {
             id: "task-default-variant",
             sessionID: "session-default-variant",
             description: "Default variant task",
-            agent: "sisyphus-junior",
+            agent: "primary-junior",
             status: "running",
           }
         },
@@ -1022,7 +1022,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -1083,7 +1083,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -1133,7 +1133,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -1174,7 +1174,7 @@ describe("sisyphus-task", () => {
        const toolContext = {
          sessionID: "parent-session",
          messageID: "parent-message",
-         agent: "sisyphus",
+         agent: "primary",
          abort: new AbortController().signal,
        }
        
@@ -1227,7 +1227,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -1328,7 +1328,7 @@ describe("sisyphus-task", () => {
      const toolContext = {
        sessionID: "parent-session",
        messageID: "parent-message",
-       agent: "sisyphus",
+       agent: "primary",
        abort: new AbortController().signal,
      }
      
@@ -1367,7 +1367,7 @@ describe("sisyphus-task", () => {
               info: {
                 id: "msg_001",
                 role: "user",
-                agent: "sisyphus-junior",
+                agent: "primary-junior",
                 model: { providerID: "anthropic", modelID: "claude-opus-4-6" },
                 variant: "max",
                 time: { created: Date.now() },
@@ -1389,14 +1389,14 @@ describe("sisyphus-task", () => {
     }
 
     const tool = createDelegateTask({
-      manager: { resume: async () => ({ id: "task-var", sessionID: "ses_var_test", description: "Variant test", agent: "sisyphus-junior", status: "running" }) },
+      manager: { resume: async () => ({ id: "task-var", sessionID: "ses_var_test", description: "Variant test", agent: "primary-junior", status: "running" }) },
       client: mockClient,
     })
 
     const toolContext = {
       sessionID: "parent-session",
       messageID: "parent-message",
-      agent: "sisyphus",
+      agent: "primary",
       abort: new AbortController().signal,
     }
 
@@ -1416,7 +1416,7 @@ describe("sisyphus-task", () => {
     expect(promptMock).toHaveBeenCalled()
     const callArgs = promptMock.mock.calls[0][0]
     expect(callArgs.body.variant).toBe("max")
-    expect(callArgs.body.agent).toBe("sisyphus-junior")
+    expect(callArgs.body.agent).toBe("primary-junior")
     expect(callArgs.body.model).toEqual({ providerID: "anthropic", modelID: "claude-opus-4-6" })
   }, { timeout: 10000 })
 
@@ -1455,7 +1455,7 @@ describe("sisyphus-task", () => {
      const toolContext = {
        sessionID: "parent-session",
        messageID: "parent-message",
-       agent: "sisyphus",
+       agent: "primary",
        abort: new AbortController().signal,
      }
      
@@ -1513,7 +1513,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -1578,7 +1578,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -1634,7 +1634,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -1693,7 +1693,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent",
         messageID: "msg",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal
       }
 
@@ -1724,7 +1724,7 @@ describe("sisyphus-task", () => {
         id: "task-unstable",
         sessionID: "ses_unstable_gemini",
         description: "Unstable gemini task",
-        agent: "sisyphus-junior",
+        agent: "primary-junior",
         status: "running",
       }
       const mockManager = {
@@ -1761,7 +1761,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -1795,7 +1795,7 @@ describe("sisyphus-task", () => {
             id: "task-normal-bg",
             sessionID: "ses_normal_bg",
             description: "Normal background task",
-            agent: "sisyphus-junior",
+            agent: "primary-junior",
             status: "running",
           }
         },
@@ -1820,7 +1820,7 @@ describe("sisyphus-task", () => {
        const toolContext = {
          sessionID: "parent-session",
          messageID: "parent-message",
-         agent: "sisyphus",
+         agent: "primary",
          abort: new AbortController().signal,
        }
        
@@ -1851,7 +1851,7 @@ describe("sisyphus-task", () => {
         id: "task-unstable-minimax",
         sessionID: "ses_unstable_minimax",
         description: "Unstable minimax task",
-        agent: "sisyphus-junior",
+        agent: "primary-junior",
         status: "running",
       }
       const mockManager = {
@@ -1892,7 +1892,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -1956,7 +1956,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -1987,7 +1987,7 @@ describe("sisyphus-task", () => {
         id: "task-artistry",
         sessionID: "ses_artistry_gemini",
         description: "Artistry gemini task",
-        agent: "sisyphus-junior",
+        agent: "primary-junior",
         status: "running",
       }
       const mockManager = {
@@ -2024,7 +2024,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -2055,7 +2055,7 @@ describe("sisyphus-task", () => {
         id: "task-writing",
         sessionID: "ses_writing_gemini",
         description: "Writing gemini task",
-        agent: "sisyphus-junior",
+        agent: "primary-junior",
         status: "running",
       }
       const mockManager = {
@@ -2092,7 +2092,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -2123,7 +2123,7 @@ describe("sisyphus-task", () => {
         id: "task-custom-unstable",
         sessionID: "ses_custom_unstable",
         description: "Custom unstable task",
-        agent: "sisyphus-junior",
+        agent: "primary-junior",
         status: "running",
       }
       const mockManager = {
@@ -2165,7 +2165,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -2204,7 +2204,7 @@ describe("sisyphus-task", () => {
             id: "task-fallback",
             sessionID: "ses_fallback_test",
             description: "Fallback test task",
-            agent: "sisyphus-junior",
+            agent: "primary-junior",
             status: "running",
           }
         },
@@ -2221,12 +2221,12 @@ describe("sisyphus-task", () => {
         },
       }
 
-      // NO userCategories override, NO sisyphusJuniorModel
+      // NO userCategories override, NO primaryJuniorModel
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
         // userCategories: undefined - use DEFAULT_CATEGORIES only
-        // sisyphusJuniorModel: undefined
+        // primaryJuniorModel: undefined
         connectedProvidersOverride: null,
         availableModelsOverride: new Set(),
       })
@@ -2234,7 +2234,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -2268,7 +2268,7 @@ describe("sisyphus-task", () => {
             id: "task-ui-model",
             sessionID: "ses_ui_model_test",
             description: "UI model inheritance test",
-            agent: "sisyphus-junior",
+            agent: "primary-junior",
             status: "running",
           }
         },
@@ -2299,7 +2299,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -2320,8 +2320,8 @@ describe("sisyphus-task", () => {
       expect(launchInput.model.modelID).toBe("claude-haiku-4-5")
     })
 
-    test("sisyphus-junior model override takes precedence over category model", async () => {
-      // given - sisyphus-junior override model differs from category default
+    test("primary-junior model override takes precedence over category model", async () => {
+      // given - primary-junior override model differs from category default
       const { createDelegateTask } = require("./tools")
       let launchInput: any
 
@@ -2332,7 +2332,7 @@ describe("sisyphus-task", () => {
             id: "task-override",
             sessionID: "ses_override_test",
             description: "Override precedence test",
-            agent: "sisyphus-junior",
+            agent: "primary-junior",
             status: "running",
           }
         },
@@ -2352,7 +2352,7 @@ describe("sisyphus-task", () => {
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
-        sisyphusJuniorModel: "anthropic/claude-sonnet-4-5",
+        primaryJuniorModel: "anthropic/claude-sonnet-4-5",
         connectedProvidersOverride: TEST_CONNECTED_PROVIDERS,
         availableModelsOverride: createTestAvailableModels(),
       })
@@ -2360,7 +2360,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -2381,8 +2381,8 @@ describe("sisyphus-task", () => {
       expect(launchInput.model.modelID).toBe("claude-sonnet-4-5")
     })
 
-    test("explicit category model takes precedence over sisyphus-junior model", async () => {
-      // given - explicit category model differs from sisyphus-junior override
+    test("explicit category model takes precedence over primary-junior model", async () => {
+      // given - explicit category model differs from primary-junior override
       const { createDelegateTask } = require("./tools")
       let launchInput: any
 
@@ -2393,7 +2393,7 @@ describe("sisyphus-task", () => {
             id: "task-category-precedence",
             sessionID: "ses_category_precedence_test",
             description: "Category precedence test",
-            agent: "sisyphus-junior",
+            agent: "primary-junior",
             status: "running",
           }
         },
@@ -2414,7 +2414,7 @@ describe("sisyphus-task", () => {
        const tool = createDelegateTask({
          manager: mockManager,
          client: mockClient,
-         sisyphusJuniorModel: "anthropic/claude-sonnet-4-5",
+         primaryJuniorModel: "anthropic/claude-sonnet-4-5",
          userCategories: {
            ultrabrain: { model: "openai/gpt-5.3-codex" },
          },
@@ -2425,7 +2425,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -2446,8 +2446,8 @@ describe("sisyphus-task", () => {
       expect(launchInput.model.modelID).toBe("gpt-5.3-codex")
     })
 
-    test("sisyphus-junior model override works with quick category (#1295)", async () => {
-      // given - user configures agents.sisyphus-junior.model but uses quick category
+    test("primary-junior model override works with quick category (#1295)", async () => {
+      // given - user configures agents.primary-junior.model but uses quick category
       const { createDelegateTask } = require("./tools")
       let launchInput: any
 
@@ -2458,7 +2458,7 @@ describe("sisyphus-task", () => {
             id: "task-1295-quick",
             sessionID: "ses_1295_quick",
             description: "Issue 1295 regression",
-            agent: "sisyphus-junior",
+            agent: "primary-junior",
             status: "running",
           }
         },
@@ -2478,7 +2478,7 @@ describe("sisyphus-task", () => {
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
-        sisyphusJuniorModel: "anthropic/claude-sonnet-4-5",
+        primaryJuniorModel: "anthropic/claude-sonnet-4-5",
         connectedProvidersOverride: TEST_CONNECTED_PROVIDERS,
         availableModelsOverride: createTestAvailableModels(),
       })
@@ -2486,7 +2486,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -2502,12 +2502,12 @@ describe("sisyphus-task", () => {
         toolContext
       )
 
-      // then - sisyphus-junior override model should be used, not category default
+      // then - primary-junior override model should be used, not category default
       expect(launchInput.model.providerID).toBe("anthropic")
       expect(launchInput.model.modelID).toBe("claude-sonnet-4-5")
     })
 
-    test("sisyphus-junior model override works with user-defined category (#1295)", async () => {
+    test("primary-junior model override works with user-defined category (#1295)", async () => {
       // given - user has a custom category with no model requirement
       const { createDelegateTask } = require("./tools")
       let launchInput: any
@@ -2519,7 +2519,7 @@ describe("sisyphus-task", () => {
             id: "task-1295-custom",
             sessionID: "ses_1295_custom",
             description: "Issue 1295 custom category",
-            agent: "sisyphus-junior",
+            agent: "primary-junior",
             status: "running",
           }
         },
@@ -2539,7 +2539,7 @@ describe("sisyphus-task", () => {
       const tool = createDelegateTask({
         manager: mockManager,
         client: mockClient,
-        sisyphusJuniorModel: "openai/gpt-5.2",
+        primaryJuniorModel: "openai/gpt-5.2",
         userCategories: {
           "my-custom": { temperature: 0.5 },
         },
@@ -2548,7 +2548,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -2564,7 +2564,7 @@ describe("sisyphus-task", () => {
         toolContext
       )
 
-      // then - sisyphus-junior override model should be used as fallback
+      // then - primary-junior override model should be used as fallback
       expect(launchInput.model.providerID).toBe("openai")
       expect(launchInput.model.modelID).toBe("gpt-5.2")
     })
@@ -2608,7 +2608,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -2659,7 +2659,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -3125,7 +3125,7 @@ describe("sisyphus-task", () => {
       //#when
       const result = await tool.execute(
         { description: "test", prompt: "Create a plan", subagent_type: "plan", run_in_background: false, load_skills: [] },
-        { sessionID: "p", messageID: "m", agent: "sisyphus", abort: new AbortController().signal }
+        { sessionID: "p", messageID: "m", agent: "primary", abort: new AbortController().signal }
       )
       
       //#then
@@ -3178,7 +3178,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -3242,7 +3242,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -3306,7 +3306,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -3370,7 +3370,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -3437,7 +3437,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -3501,7 +3501,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -3562,7 +3562,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -3604,7 +3604,7 @@ describe("sisyphus-task", () => {
       //#when
       await tool.execute(
         { description: "Test prometheus task permission", prompt: "Create a plan", subagent_type: "prometheus", run_in_background: false, load_skills: [] },
-        { sessionID: "p", messageID: "m", agent: "sisyphus", abort: new AbortController().signal }
+        { sessionID: "p", messageID: "m", agent: "primary", abort: new AbortController().signal }
       )
       
       //#then
@@ -3646,7 +3646,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
       
@@ -3701,7 +3701,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -3718,7 +3718,7 @@ describe("sisyphus-task", () => {
       )
 
       // then - title should follow OpenCode format
-      expect(createBody.title).toBe("Implement feature X (@Sisyphus-Junior subagent)")
+      expect(createBody.title).toBe("Implement feature X (@Primary-Junior subagent)")
     }, { timeout: 10000 })
 
     test("sync task output includes <task_metadata> block with session_id", async () => {
@@ -3750,7 +3750,7 @@ describe("sisyphus-task", () => {
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 
@@ -3781,7 +3781,7 @@ describe("sisyphus-task", () => {
           id: "bg_meta_test",
           sessionID: "ses_bg_metadata",
           description: "Background metadata test",
-          agent: "sisyphus-junior",
+          agent: "primary-junior",
           status: "running",
         }),
       }
@@ -3801,14 +3801,14 @@ describe("sisyphus-task", () => {
          manager: mockManager,
          client: mockClient,
          userCategories: {
-           "sisyphus-junior": { model: "anthropic/claude-sonnet-4-5" },
+           "primary-junior": { model: "anthropic/claude-sonnet-4-5" },
          },
        })
 
       const toolContext = {
         sessionID: "parent-session",
         messageID: "parent-message",
-        agent: "sisyphus",
+        agent: "primary",
         abort: new AbortController().signal,
       }
 

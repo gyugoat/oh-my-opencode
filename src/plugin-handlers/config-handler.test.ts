@@ -7,7 +7,7 @@ import type { OhMyOpenCodeConfig } from "../config"
 import { getAgentDisplayName } from "../shared/agent-display-names"
 
 import * as agents from "../agents"
-import * as sisyphusJunior from "../agents/sisyphus-junior"
+import * as sisyphusJunior from "../agents/primary-junior"
 import * as commandLoader from "../features/claude-code-command-loader"
 import * as builtinCommands from "../features/builtin-commands"
 import * as skillLoader from "../features/opencode-skill-loader"
@@ -22,7 +22,7 @@ import * as modelResolver from "../shared/model-resolver"
 
 beforeEach(() => {
   spyOn(agents, "createBuiltinAgents" as any).mockResolvedValue({
-    sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
+    primary: { name: "primary", prompt: "test", mode: "primary" },
     oracle: { name: "oracle", prompt: "test", mode: "subagent" },
   })
 
@@ -75,7 +75,7 @@ beforeEach(() => {
 
 afterEach(() => {
   (agents.createBuiltinAgents as any)?.mockRestore?.()
-  ;(sisyphusJunior.createSisyphusJuniorAgentWithOverrides as any)?.mockRestore?.()
+  ;(sisyphusJunior.createPrimaryJuniorAgentWithOverrides as any)?.mockRestore?.()
   ;(commandLoader.loadUserCommands as any)?.mockRestore?.()
   ;(commandLoader.loadProjectCommands as any)?.mockRestore?.()
   ;(commandLoader.loadOpencodeGlobalCommands as any)?.mockRestore?.()
@@ -102,7 +102,7 @@ afterEach(() => {
   ;(modelResolver.resolveModelWithFallback as any)?.mockRestore?.()
 })
 
-describe("Sisyphus-Junior model inheritance", () => {
+describe("Primary-Junior model inheritance", () => {
   test("does not inherit UI-selected model as system default", async () => {
     // #given
     const pluginConfig: OhMyOpenCodeConfig = {}
@@ -124,16 +124,16 @@ describe("Sisyphus-Junior model inheritance", () => {
 
     // #then
     const agentConfig = config.agent as Record<string, { model?: string }>
-    expect(agentConfig[getAgentDisplayName("sisyphus-junior")]?.model).toBe(
-      sisyphusJunior.SISYPHUS_JUNIOR_DEFAULTS.model
+    expect(agentConfig[getAgentDisplayName("primary-junior")]?.model).toBe(
+      sisyphusJunior.PRIMARY_JUNIOR_DEFAULTS.model
     )
   })
 
-  test("uses explicitly configured sisyphus-junior model", async () => {
+  test("uses explicitly configured primary-junior model", async () => {
     // #given
     const pluginConfig: OhMyOpenCodeConfig = {
       agents: {
-        "sisyphus-junior": {
+        "primary-junior": {
           model: "openai/gpt-5.3-codex",
         },
       },
@@ -156,7 +156,7 @@ describe("Sisyphus-Junior model inheritance", () => {
 
     // #then
     const agentConfig = config.agent as Record<string, { model?: string }>
-    expect(agentConfig[getAgentDisplayName("sisyphus-junior")]?.model).toBe(
+    expect(agentConfig[getAgentDisplayName("primary-junior")]?.model).toBe(
       "openai/gpt-5.3-codex"
     )
   })
@@ -169,13 +169,13 @@ describe("Plan agent demote behavior", () => {
       mockResolvedValue: (value: Record<string, unknown>) => void
     }
     createBuiltinAgentsMock.mockResolvedValue({
-      sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
+      primary: { name: "primary", prompt: "test", mode: "primary" },
       hephaestus: { name: "hephaestus", prompt: "test", mode: "primary" },
       oracle: { name: "oracle", prompt: "test", mode: "subagent" },
       atlas: { name: "atlas", prompt: "test", mode: "primary" },
     })
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
       },
     }
@@ -198,7 +198,7 @@ describe("Plan agent demote behavior", () => {
     // #then
     const keys = Object.keys(config.agent as Record<string, unknown>)
     const coreAgents = [
-      getAgentDisplayName("sisyphus"),
+      getAgentDisplayName("primary"),
       getAgentDisplayName("hephaestus"),
       getAgentDisplayName("prometheus"),
       getAgentDisplayName("atlas"),
@@ -210,7 +210,7 @@ describe("Plan agent demote behavior", () => {
   test("plan agent should be demoted to subagent without inheriting prometheus prompt", async () => {
     // #given
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
         replace_plan: true,
       },
@@ -248,7 +248,7 @@ describe("Plan agent demote behavior", () => {
   test("plan agent remains unchanged when planner is disabled", async () => {
     // #given
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: false,
       },
     }
@@ -285,7 +285,7 @@ describe("Plan agent demote behavior", () => {
   test("prometheus should have mode 'all' to be callable via task", async () => {
     // given
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
       },
     }
@@ -320,7 +320,7 @@ describe("Agent permission defaults", () => {
       mockResolvedValue: (value: Record<string, unknown>) => void
     }
     createBuiltinAgentsMock.mockResolvedValue({
-      sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
+      primary: { name: "primary", prompt: "test", mode: "primary" },
       hephaestus: { name: "hephaestus", prompt: "test", mode: "primary" },
       oracle: { name: "oracle", prompt: "test", mode: "subagent" },
     })
@@ -349,7 +349,7 @@ describe("Agent permission defaults", () => {
   })
 })
 
-describe("default_agent behavior with Sisyphus orchestration", () => {
+describe("default_agent behavior with Primary orchestration", () => {
   test("canonicalizes configured default_agent with surrounding whitespace", async () => {
     // given
     const pluginConfig: OhMyOpenCodeConfig = {}
@@ -467,7 +467,7 @@ describe("default_agent behavior with Sisyphus orchestration", () => {
     await handler(config)
 
     // #then
-    expect(config.default_agent).toBe(getAgentDisplayName("sisyphus"))
+    expect(config.default_agent).toBe(getAgentDisplayName("primary"))
   })
 
   test("sets default_agent to sisyphus when configured default_agent is empty after trim", async () => {
@@ -491,7 +491,7 @@ describe("default_agent behavior with Sisyphus orchestration", () => {
     await handler(config)
 
     // then
-    expect(config.default_agent).toBe(getAgentDisplayName("sisyphus"))
+    expect(config.default_agent).toBe(getAgentDisplayName("primary"))
   })
 
   test("preserves custom default_agent names while trimming whitespace", async () => {
@@ -518,10 +518,10 @@ describe("default_agent behavior with Sisyphus orchestration", () => {
     expect(config.default_agent).toBe("Custom Agent")
   })
 
-  test("does not normalize configured default_agent when Sisyphus is disabled", async () => {
+  test("does not normalize configured default_agent when Primary is disabled", async () => {
     // given
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         disabled: true,
       },
     }
@@ -651,7 +651,7 @@ describe("Prometheus direct override priority over category", () => {
   test("direct reasoningEffort takes priority over category reasoningEffort", async () => {
     // given - category has reasoningEffort=xhigh, direct override says "low"
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
       },
       categories: {
@@ -693,7 +693,7 @@ describe("Prometheus direct override priority over category", () => {
   test("category reasoningEffort applied when no direct override", async () => {
     // given - category has reasoningEffort but no direct override
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
       },
       categories: {
@@ -734,7 +734,7 @@ describe("Prometheus direct override priority over category", () => {
   test("direct temperature takes priority over category temperature", async () => {
     // given
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
       },
       categories: {
@@ -777,7 +777,7 @@ describe("Prometheus direct override priority over category", () => {
     // #given - prometheus override with prompt_append
     const customInstructions = "## Custom Project Rules\nUse max 2 commits."
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
       },
       agents: {
@@ -821,7 +821,7 @@ describe("Plan agent model inheritance from prometheus", () => {
       variant: "max",
     })
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
         replace_plan: true,
       },
@@ -865,7 +865,7 @@ describe("Plan agent model inheritance from prometheus", () => {
       variant: "high",
     })
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
         replace_plan: true,
       },
@@ -920,7 +920,7 @@ describe("Plan agent model inheritance from prometheus", () => {
       variant: "max",
     })
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
         replace_plan: true,
       },
@@ -963,7 +963,7 @@ describe("Plan agent model inheritance from prometheus", () => {
       variant: "max",
     })
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
         replace_plan: true,
       },
@@ -1002,7 +1002,7 @@ describe("Deadlock prevention - fetchAvailableModels must not receive client", (
     const fetchSpy = spyOn(shared, "fetchAvailableModels" as any).mockResolvedValue(new Set<string>())
 
     const pluginConfig: OhMyOpenCodeConfig = {
-      sisyphus_agent: {
+      primary_agent: {
         planner_enabled: true,
       },
     }
@@ -1158,11 +1158,11 @@ describe("config-handler plugin loading error boundary (#1559)", () => {
 
 describe("per-agent todowrite/todoread deny when task_system enabled", () => {
   const PRIMARY_AGENTS = [
-    getAgentDisplayName("sisyphus"),
+    getAgentDisplayName("primary"),
     getAgentDisplayName("hephaestus"),
     getAgentDisplayName("atlas"),
     getAgentDisplayName("prometheus"),
-    getAgentDisplayName("sisyphus-junior"),
+    getAgentDisplayName("primary-junior"),
   ]
 
   test("denies todowrite and todoread for primary agents when task_system is enabled", async () => {
@@ -1171,11 +1171,11 @@ describe("per-agent todowrite/todoread deny when task_system enabled", () => {
       mockResolvedValue: (value: Record<string, unknown>) => void
     }
     createBuiltinAgentsMock.mockResolvedValue({
-      sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
+      primary: { name: "primary", prompt: "test", mode: "primary" },
       hephaestus: { name: "hephaestus", prompt: "test", mode: "primary" },
       atlas: { name: "atlas", prompt: "test", mode: "primary" },
       prometheus: { name: "prometheus", prompt: "test", mode: "primary" },
-      "sisyphus-junior": { name: "sisyphus-junior", prompt: "test", mode: "subagent" },
+      "primary-junior": { name: "primary-junior", prompt: "test", mode: "subagent" },
       oracle: { name: "oracle", prompt: "test", mode: "subagent" },
     })
 
@@ -1212,7 +1212,7 @@ describe("per-agent todowrite/todoread deny when task_system enabled", () => {
       mockResolvedValue: (value: Record<string, unknown>) => void
     }
     createBuiltinAgentsMock.mockResolvedValue({
-      sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
+      primary: { name: "primary", prompt: "test", mode: "primary" },
       hephaestus: { name: "hephaestus", prompt: "test", mode: "primary" },
     })
 
@@ -1237,8 +1237,8 @@ describe("per-agent todowrite/todoread deny when task_system enabled", () => {
 
     //#then
     const agentResult = config.agent as Record<string, { permission?: Record<string, unknown> }>
-    expect(agentResult[getAgentDisplayName("sisyphus")]?.permission?.todowrite).toBeUndefined()
-    expect(agentResult[getAgentDisplayName("sisyphus")]?.permission?.todoread).toBeUndefined()
+    expect(agentResult[getAgentDisplayName("primary")]?.permission?.todowrite).toBeUndefined()
+    expect(agentResult[getAgentDisplayName("primary")]?.permission?.todoread).toBeUndefined()
     expect(agentResult[getAgentDisplayName("hephaestus")]?.permission?.todowrite).toBeUndefined()
     expect(agentResult[getAgentDisplayName("hephaestus")]?.permission?.todoread).toBeUndefined()
   })
@@ -1249,7 +1249,7 @@ describe("per-agent todowrite/todoread deny when task_system enabled", () => {
       mockResolvedValue: (value: Record<string, unknown>) => void
     }
     createBuiltinAgentsMock.mockResolvedValue({
-      sisyphus: { name: "sisyphus", prompt: "test", mode: "primary" },
+      primary: { name: "primary", prompt: "test", mode: "primary" },
     })
 
     const pluginConfig: OhMyOpenCodeConfig = {}
@@ -1271,7 +1271,7 @@ describe("per-agent todowrite/todoread deny when task_system enabled", () => {
 
     //#then
     const agentResult = config.agent as Record<string, { permission?: Record<string, unknown> }>
-    expect(agentResult[getAgentDisplayName("sisyphus")]?.permission?.todowrite).toBeUndefined()
-    expect(agentResult[getAgentDisplayName("sisyphus")]?.permission?.todoread).toBeUndefined()
+    expect(agentResult[getAgentDisplayName("primary")]?.permission?.todowrite).toBeUndefined()
+    expect(agentResult[getAgentDisplayName("primary")]?.permission?.todoread).toBeUndefined()
   })
 })

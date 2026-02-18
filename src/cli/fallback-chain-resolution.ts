@@ -24,8 +24,8 @@ export function resolveModelFromChain(
 	return null
 }
 
-export function getSisyphusFallbackChain(): FallbackEntry[] {
-	return AGENT_MODEL_REQUIREMENTS.sisyphus.fallbackChain
+export function getPrimaryFallbackChain(): FallbackEntry[] {
+	return AGENT_MODEL_REQUIREMENTS.primary.fallbackChain
 }
 
 export function isAnyFallbackEntryAvailable(

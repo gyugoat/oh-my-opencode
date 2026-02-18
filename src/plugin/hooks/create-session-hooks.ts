@@ -19,8 +19,8 @@ import {
   createTaskResumeInfoHook,
   createStartWorkHook,
   createPrometheusMdOnlyHook,
-  createSisyphusJuniorNotepadHook,
-  createSisyphusGptHephaestusReminderHook,
+  createPrimaryJuniorNotepadHook,
+  createPrimaryGptHephaestusReminderHook,
   createQuestionLabelTruncatorHook,
   createPreemptiveCompactionHook,
 } from "../../hooks"
@@ -50,8 +50,8 @@ export type SessionHooks = {
   delegateTaskRetry: ReturnType<typeof createDelegateTaskRetryHook> | null
   startWork: ReturnType<typeof createStartWorkHook> | null
   prometheusMdOnly: ReturnType<typeof createPrometheusMdOnlyHook> | null
-  sisyphusJuniorNotepad: ReturnType<typeof createSisyphusJuniorNotepadHook> | null
-  sisyphusGptHephaestusReminder: ReturnType<typeof createSisyphusGptHephaestusReminderHook> | null
+  primaryJuniorNotepad: ReturnType<typeof createPrimaryJuniorNotepadHook> | null
+  primaryGptHephaestusReminder: ReturnType<typeof createPrimaryGptHephaestusReminderHook> | null
   questionLabelTruncator: ReturnType<typeof createQuestionLabelTruncatorHook>
   taskResumeInfo: ReturnType<typeof createTaskResumeInfoHook>
   anthropicEffort: ReturnType<typeof createAnthropicEffortHook> | null
@@ -109,7 +109,7 @@ export function createSessionHooks(args: {
     ? safeHook("auto-update-checker", () =>
         createAutoUpdateCheckerHook(ctx, {
           showStartupToast: isHookEnabled("startup-toast"),
-          isSisyphusEnabled: pluginConfig.sisyphus_agent?.disabled !== true,
+          isPrimaryEnabled: pluginConfig.primary_agent?.disabled !== true,
           autoUpdate: pluginConfig.auto_update ?? true,
         }))
     : null
@@ -154,12 +154,12 @@ export function createSessionHooks(args: {
     ? safeHook("prometheus-md-only", () => createPrometheusMdOnlyHook(ctx))
     : null
 
-  const sisyphusJuniorNotepad = isHookEnabled("sisyphus-junior-notepad")
-    ? safeHook("sisyphus-junior-notepad", () => createSisyphusJuniorNotepadHook(ctx))
+  const primaryJuniorNotepad = isHookEnabled("primary-junior-notepad")
+    ? safeHook("primary-junior-notepad", () => createPrimaryJuniorNotepadHook(ctx))
     : null
 
-  const sisyphusGptHephaestusReminder = isHookEnabled("sisyphus-gpt-hephaestus-reminder")
-    ? safeHook("sisyphus-gpt-hephaestus-reminder", () => createSisyphusGptHephaestusReminderHook(ctx))
+  const primaryGptHephaestusReminder = isHookEnabled("primary-gpt-hephaestus-reminder")
+    ? safeHook("primary-gpt-hephaestus-reminder", () => createPrimaryGptHephaestusReminderHook(ctx))
     : null
 
   const questionLabelTruncator = createQuestionLabelTruncatorHook()
@@ -186,8 +186,8 @@ export function createSessionHooks(args: {
     delegateTaskRetry,
     startWork,
     prometheusMdOnly,
-    sisyphusJuniorNotepad,
-    sisyphusGptHephaestusReminder,
+    primaryJuniorNotepad,
+    primaryGptHephaestusReminder,
     questionLabelTruncator,
     taskResumeInfo,
     anthropicEffort,

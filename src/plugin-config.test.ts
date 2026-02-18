@@ -154,7 +154,7 @@ describe("parseConfigPartially", () => {
           momus: { model: "openai/gpt-5.2" },
           prometheus: {
             permission: {
-              edit: { "*": "ask", ".sisyphus/**": "allow" },
+              edit: { "*": "ask", ".opencode-work/**": "allow" },
             },
           },
         },

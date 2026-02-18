@@ -10,6 +10,7 @@ import {
   detectConfigFile,
   migrateConfigFile,
 } from "./shared";
+import { initIdentity } from "./shared/identity";
 
 export function parseConfigPartially(
   rawConfig: Record<string, unknown>
@@ -167,6 +168,8 @@ export function loadPluginConfig(
   config = {
     ...config,
   };
+
+  initIdentity(config.identity);
 
   log("Final merged config", {
     agents: config.agents,

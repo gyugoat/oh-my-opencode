@@ -8,6 +8,30 @@
     "$schema": {
       "type": "string"
     },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "displaySuffix": {
+          "type": "string"
+        },
+        "juniorDisplayName": {
+          "type": "string"
+        },
+        "emoji": {
+          "type": "string"
+        },
+        "workDir": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
     "new_task_system_enabled": {
       "type": "boolean"
     },

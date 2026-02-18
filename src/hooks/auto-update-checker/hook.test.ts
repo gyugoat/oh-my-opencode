@@ -58,7 +58,7 @@ describe("createAutoUpdateCheckerHook", () => {
         directory: "/test",
         client: {} as never,
       } as never,
-      { showStartupToast: true, isSisyphusEnabled: true, autoUpdate: true }
+      { showStartupToast: true, isPrimaryEnabled: true, autoUpdate: true }
     )
 
     //#when - session.created event arrives

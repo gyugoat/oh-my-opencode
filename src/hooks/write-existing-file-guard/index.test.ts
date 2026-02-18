@@ -202,12 +202,12 @@ describe("createWriteExistingFileGuardHook", () => {
        await expect(result).rejects.toThrow("File already exists. Use edit tool instead.")
      })
 
-    describe(".sisyphus/*.md exception", () => {
-      test("allows write to existing .sisyphus/plans/plan.md", async () => {
+    describe(".opencode-work/*.md exception", () => {
+      test("allows write to existing .opencode-work/plans/plan.md", async () => {
         //#given
-        const sisyphusDir = path.join(tempDir, ".sisyphus", "plans")
-        fs.mkdirSync(sisyphusDir, { recursive: true })
-        const planFile = path.join(sisyphusDir, "plan.md")
+        const primaryDir = path.join(tempDir, ".opencode-work", "plans")
+        fs.mkdirSync(primaryDir, { recursive: true })
+        const planFile = path.join(primaryDir, "plan.md")
         fs.writeFileSync(planFile, "# Existing Plan")
         const input = { tool: "Write", sessionID: "ses_1", callID: "call_1" }
         const output = { args: { filePath: planFile, content: "# Updated Plan" } }
@@ -219,11 +219,11 @@ describe("createWriteExistingFileGuardHook", () => {
         await expect(result).resolves.toBeUndefined()
       })
 
-      test("allows write to existing .sisyphus/notes.md", async () => {
+      test("allows write to existing .opencode-work/notes.md", async () => {
         //#given
-        const sisyphusDir = path.join(tempDir, ".sisyphus")
-        fs.mkdirSync(sisyphusDir, { recursive: true })
-        const notesFile = path.join(sisyphusDir, "notes.md")
+        const primaryDir = path.join(tempDir, ".opencode-work")
+        fs.mkdirSync(primaryDir, { recursive: true })
+        const notesFile = path.join(primaryDir, "notes.md")
         fs.writeFileSync(notesFile, "# Notes")
         const input = { tool: "Write", sessionID: "ses_1", callID: "call_1" }
         const output = { args: { filePath: notesFile, content: "# Updated Notes" } }
@@ -235,14 +235,14 @@ describe("createWriteExistingFileGuardHook", () => {
         await expect(result).resolves.toBeUndefined()
       })
 
-      test("allows write to existing .sisyphus/*.md using relative path", async () => {
+      test("allows write to existing .opencode-work/*.md using relative path", async () => {
         //#given
-        const sisyphusDir = path.join(tempDir, ".sisyphus")
-        fs.mkdirSync(sisyphusDir, { recursive: true })
-        const planFile = path.join(sisyphusDir, "plan.md")
+        const primaryDir = path.join(tempDir, ".opencode-work")
+        fs.mkdirSync(primaryDir, { recursive: true })
+        const planFile = path.join(primaryDir, "plan.md")
         fs.writeFileSync(planFile, "# Plan")
         const input = { tool: "Write", sessionID: "ses_1", callID: "call_1" }
-        const output = { args: { filePath: ".sisyphus/plan.md", content: "# Updated" } }
+        const output = { args: { filePath: ".opencode-work/plan.md", content: "# Updated" } }
 
         //#when
         const result = hook["tool.execute.before"]?.(input as any, output as any)
@@ -251,11 +251,11 @@ describe("createWriteExistingFileGuardHook", () => {
         await expect(result).resolves.toBeUndefined()
       })
 
-      test("blocks write to existing .sisyphus/file.txt (non-markdown)", async () => {
+      test("blocks write to existing .opencode-work/file.txt (non-markdown)", async () => {
         //#given
-        const sisyphusDir = path.join(tempDir, ".sisyphus")
-        fs.mkdirSync(sisyphusDir, { recursive: true })
-        const textFile = path.join(sisyphusDir, "file.txt")
+        const primaryDir = path.join(tempDir, ".opencode-work")
+        fs.mkdirSync(primaryDir, { recursive: true })
+        const textFile = path.join(primaryDir, "file.txt")
         fs.writeFileSync(textFile, "content")
         const input = { tool: "Write", sessionID: "ses_1", callID: "call_1" }
         const output = { args: { filePath: textFile, content: "new content" } }
@@ -269,7 +269,7 @@ describe("createWriteExistingFileGuardHook", () => {
 
       test("blocks write when .sisyphus is in parent path but not under ctx.directory", async () => {
         //#given
-        const fakeSisyphusParent = path.join(os.tmpdir(), ".sisyphus", "evil-project")
+        const fakeSisyphusParent = path.join(os.tmpdir(), ".opencode-work", "evil-project")
         fs.mkdirSync(fakeSisyphusParent, { recursive: true })
         const evilFile = path.join(fakeSisyphusParent, "plan.md")
         fs.writeFileSync(evilFile, "# Evil Plan")
@@ -283,7 +283,7 @@ describe("createWriteExistingFileGuardHook", () => {
         await expect(result).rejects.toThrow("File already exists. Use edit tool instead.")
 
         // cleanup
-        fs.rmSync(path.join(os.tmpdir(), ".sisyphus"), { recursive: true, force: true })
+        fs.rmSync(path.join(os.tmpdir(), ".opencode-work"), { recursive: true, force: true })
       })
 
       test("blocks write to existing regular file (not in .sisyphus)", async () => {

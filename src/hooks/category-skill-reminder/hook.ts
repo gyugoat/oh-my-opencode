@@ -3,17 +3,20 @@ import type { AvailableSkill } from "../../agents/dynamic-agent-prompt-builder"
 import { getSessionAgent } from "../../features/claude-code-session-state"
 import { log } from "../../shared"
 import { getAgentConfigKey } from "../../shared/agent-display-names"
+import { getIdentity } from "../../shared/identity"
 import { buildReminderMessage } from "./formatter"
 
 /**
  * Target agents that should receive category+skill reminders.
  * These are orchestrator agents that delegate work to specialized agents.
  */
-const TARGET_AGENTS = new Set([
-  "sisyphus",
-  "sisyphus-junior",
-  "atlas",
-])
+function getTargetAgents(): Set<string> {
+  return new Set([
+    getIdentity().internalKey,
+    `${getIdentity().internalKey}-junior`,
+    "atlas",
+  ])
+}
 
 /**
  * Tools that indicate the agent is doing work that could potentially be delegated.
@@ -77,9 +80,10 @@ export function createCategorySkillReminderHook(
     const agent = getSessionAgent(sessionID) ?? inputAgent
     if (!agent) return false
     const agentKey = getAgentConfigKey(agent)
+    const targets = getTargetAgents()
     return (
-      TARGET_AGENTS.has(agentKey) ||
-      agentKey.includes("sisyphus") ||
+      targets.has(agentKey) ||
+      agentKey.includes(getIdentity().internalKey) ||
       agentKey.includes("atlas")
     )
   }

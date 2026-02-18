@@ -3,25 +3,25 @@ import { AGENT_DISPLAY_NAMES, getAgentDisplayName, getAgentConfigKey } from "./a
 
 describe("getAgentDisplayName", () => {
   it("returns display name for lowercase config key (new format)", () => {
-    // given config key "sisyphus"
-    const configKey = "sisyphus"
+    // given config key "primary"
+    const configKey = "primary"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Sisyphus (Ultraworker)"
-    expect(result).toBe("Sisyphus (Ultraworker)")
+    // then returns "Primary (Ultraworker)"
+    expect(result).toBe("Primary (Ultraworker)")
   })
 
   it("returns display name for uppercase config key (old format - case-insensitive)", () => {
-    // given config key "Sisyphus" (old format)
-    const configKey = "Sisyphus"
+    // given config key "Primary" (old format)
+    const configKey = "Primary"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Sisyphus (Ultraworker)" (case-insensitive lookup)
-    expect(result).toBe("Sisyphus (Ultraworker)")
+    // then returns "Primary (Ultraworker)" (case-insensitive lookup)
+    expect(result).toBe("Primary (Ultraworker)")
   })
 
   it("returns original key for unknown agents (fallback)", () => {
@@ -57,15 +57,15 @@ describe("getAgentDisplayName", () => {
     expect(result).toBe("Prometheus (Plan Builder)")
   })
 
-  it("returns display name for sisyphus-junior", () => {
-    // given config key "sisyphus-junior"
-    const configKey = "sisyphus-junior"
+  it("returns display name for primary-junior", () => {
+    // given config key "primary-junior"
+    const configKey = "primary-junior"
 
     // when getAgentDisplayName called
     const result = getAgentDisplayName(configKey)
 
-    // then returns "Sisyphus-Junior"
-    expect(result).toBe("Sisyphus-Junior")
+    // then returns "Primary-Junior"
+    expect(result).toBe("Primary-Junior")
   })
 
   it("returns display name for metis", () => {
@@ -137,10 +137,10 @@ describe("getAgentDisplayName", () => {
 
 describe("getAgentConfigKey", () => {
   it("resolves display name to config key", () => {
-    // given display name "Sisyphus (Ultraworker)"
+    // given display name "Primary (Ultraworker)"
     // when getAgentConfigKey called
-    // then returns "sisyphus"
-    expect(getAgentConfigKey("Sisyphus (Ultraworker)")).toBe("sisyphus")
+    // then returns "primary"
+    expect(getAgentConfigKey("Primary (Ultraworker)")).toBe("primary")
   })
 
   it("resolves display name case-insensitively", () => {
@@ -172,7 +172,7 @@ describe("getAgentConfigKey", () => {
     expect(getAgentConfigKey("Atlas (Plan Executor)")).toBe("atlas")
     expect(getAgentConfigKey("Metis (Plan Consultant)")).toBe("metis")
     expect(getAgentConfigKey("Momus (Plan Critic)")).toBe("momus")
-    expect(getAgentConfigKey("Sisyphus-Junior")).toBe("sisyphus-junior")
+    expect(getAgentConfigKey("Primary-Junior")).toBe("primary-junior")
   })
 })
 
@@ -180,11 +180,11 @@ describe("AGENT_DISPLAY_NAMES", () => {
   it("contains all expected agent mappings", () => {
     // given expected mappings
     const expectedMappings = {
-      sisyphus: "Sisyphus (Ultraworker)",
+      sisyphus: "Primary (Ultraworker)",
       hephaestus: "Hephaestus (Deep Agent)",
       prometheus: "Prometheus (Plan Builder)",
       atlas: "Atlas (Plan Executor)",
-      "sisyphus-junior": "Sisyphus-Junior",
+      "primary-junior": "Primary-Junior",
       metis: "Metis (Plan Consultant)",
       momus: "Momus (Plan Critic)",
       oracle: "oracle",

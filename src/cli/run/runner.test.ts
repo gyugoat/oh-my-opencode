@@ -56,12 +56,12 @@ describe("resolveRunAgent", () => {
     const agent = resolveRunAgent({ message: "test" }, config, {})
 
     // then
-    expect(agent).toBe("Sisyphus (Ultraworker)")
+    expect(agent).toBe("Primary (Ultraworker)")
   })
 
   it("skips disabled sisyphus for next available core agent", () => {
     // given
-    const config = createConfig({ disabled_agents: ["sisyphus"] })
+    const config = createConfig({ disabled_agents: ["primary"] })
 
     // when
     const agent = resolveRunAgent({ message: "test" }, config, {})
@@ -72,13 +72,13 @@ describe("resolveRunAgent", () => {
 
   it("maps display-name style default_run_agent values to canonical display names", () => {
     // given
-    const config = createConfig({ default_run_agent: "Sisyphus (Ultraworker)" })
+    const config = createConfig({ default_run_agent: "Primary (Ultraworker)" })
 
     // when
     const agent = resolveRunAgent({ message: "test" }, config, {})
 
     // then
-    expect(agent).toBe("Sisyphus (Ultraworker)")
+    expect(agent).toBe("Primary (Ultraworker)")
   })
 })
 

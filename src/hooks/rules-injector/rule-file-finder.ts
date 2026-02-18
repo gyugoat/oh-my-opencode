@@ -2,7 +2,7 @@ import { existsSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
   PROJECT_RULE_FILES,
-  PROJECT_RULE_SUBDIRS,
+  getProjectRuleSubdirs,
   USER_RULE_DIR,
 } from "./constants";
 import type { RuleFileCandidate } from "./types";
@@ -35,7 +35,7 @@ export function findRuleFiles(
 
   while (true) {
     // Search rule directories in current directory
-    for (const [parent, subdir] of PROJECT_RULE_SUBDIRS) {
+    for (const [parent, subdir] of getProjectRuleSubdirs()) {
       const ruleDir = join(currentDir, parent, subdir);
       const files: string[] = [];
       findRuleFilesRecursive(ruleDir, files);

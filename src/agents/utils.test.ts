@@ -39,7 +39,7 @@ describe("createBuiltinAgents with model overrides", () => {
   test("Sisyphus with GPT model override has reasoningEffort, no thinking", async () => {
     // #given
     const overrides = {
-      sisyphus: { model: "github-copilot/gpt-5.2" },
+      primary: { model: "github-copilot/gpt-5.2" },
     }
 
     // #when
@@ -88,7 +88,7 @@ describe("createBuiltinAgents with model overrides", () => {
     )
     const uiSelectedModel = "openai/gpt-5.2"
     const overrides = {
-      sisyphus: { model: "google/antigravity-claude-opus-4-5-thinking" },
+      primary: { model: "google/antigravity-claude-opus-4-5-thinking" },
     }
 
     try {
@@ -228,7 +228,7 @@ describe("createBuiltinAgents with model overrides", () => {
    test("non-model overrides are still applied after factory rebuild", async () => {
      // #given
      const overrides = {
-       sisyphus: { model: "github-copilot/gpt-5.2", temperature: 0.5 },
+       primary: { model: "github-copilot/gpt-5.2", temperature: 0.5 },
      }
 
      // #when
@@ -702,7 +702,7 @@ describe("createBuiltinAgents with requiresAnyModel gating (sisyphus)", () => {
     // #given
     const fetchSpy = spyOn(shared, "fetchAvailableModels").mockResolvedValue(new Set())
     const overrides = {
-      sisyphus: { model: "anthropic/claude-opus-4-6" },
+      primary: { model: "anthropic/claude-opus-4-6" },
     }
 
     try {
@@ -745,7 +745,7 @@ describe("createBuiltinAgents with requiresAnyModel gating (sisyphus)", () => {
       ["openai"]
     )
     const overrides = {
-      sisyphus: { model: "google/antigravity-claude-opus-4-5-thinking" },
+      primary: { model: "google/antigravity-claude-opus-4-5-thinking" },
     }
 
     try {
@@ -771,7 +771,7 @@ describe("createBuiltinAgents with requiresAnyModel gating (sisyphus)", () => {
       ["google", "openai", "opencode"]
     )
     const overrides = {
-      sisyphus: { model: "google/antigravity-claude-opus-4-5-thinking" },
+      primary: { model: "google/antigravity-claude-opus-4-5-thinking" },
     }
 
     try {
@@ -1112,7 +1112,7 @@ describe("override.category expansion in createBuiltinAgents", () => {
   test("sisyphus override with category expands category properties", async () => {
     // #given
     const overrides = {
-      sisyphus: { category: "ultrabrain" } as any,
+      primary: { category: "ultrabrain" } as any,
     }
 
     // #when

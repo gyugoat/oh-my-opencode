@@ -4,6 +4,7 @@ import { existsSync } from "fs"
 import { resolve, isAbsolute, join, normalize, sep } from "path"
 
 import { log } from "../../shared"
+import { getIdentity } from "../../shared/identity"
 
 export function createWriteExistingFileGuardHook(ctx: PluginInput): Hooks {
   return {
@@ -26,11 +27,11 @@ export function createWriteExistingFileGuardHook(ctx: PluginInput): Hooks {
       )
 
       if (existsSync(resolvedPath)) {
-        const sisyphusRoot = join(ctx.directory, ".sisyphus") + sep
-        const isSisyphusMarkdown =
-          resolvedPath.startsWith(sisyphusRoot) && resolvedPath.endsWith(".md")
-        if (isSisyphusMarkdown) {
-          log("[write-existing-file-guard] Allowing .sisyphus/*.md overwrite", {
+        const agentWorkdirRoot = join(ctx.directory, getIdentity().workDir) + sep
+        const isAgentWorkdirMarkdown =
+          resolvedPath.startsWith(agentWorkdirRoot) && resolvedPath.endsWith(".md")
+        if (isAgentWorkdirMarkdown) {
+          log("[write-existing-file-guard] Allowing agent workdir *.md overwrite", {
             sessionID: input.sessionID,
             filePath,
           })

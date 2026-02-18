@@ -43,7 +43,7 @@ describe("call-omo-agent resolveOrCreateSessionId", () => {
     const toolContext = {
       sessionID: "ses_parent",
       messageID: "msg_parent",
-      agent: "sisyphus",
+      agent: "primary",
       abort: new AbortController().signal,
     } satisfies Parameters<typeof resolveOrCreateSessionId>[2]
 
